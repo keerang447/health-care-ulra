@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiran AI — Advanced Health Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#04080f;--bg2:#08111e;--bg3:#0d1a2a;--card:#0f1e30;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --cyan:#00d4ff;--cyan-d:rgba(0,212,255,0.12);
+  --green:#00e676;--green-d:rgba(0,230,118,0.1);
+  --amber:#ffab40;--amber-d:rgba(255,171,64,0.1);
+  --rose:#ff5370;--rose-d:rgba(255,83,112,0.1);
+  --violet:#7c83ff;--violet-d:rgba(124,131,255,0.1);
+  --text:#e4eef8;--muted:#5a7a99;--dim:#2a3f55;
+  --font:'DM Sans',sans-serif;--mono:'DM Mono',monospace;--display:'Playfair Display',serif;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:13px;-webkit-font-smoothing:antialiased;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;overflow:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.025) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;}
+
+/* LOGIN */
+#login-screen{position:fixed;inset:0;z-index:1000;display:flex;overflow:hidden;}
+.login-left{width:55%;background:linear-gradient(145deg,#04080f 0%,#081422 40%,#0a1e38 100%);display:flex;flex-direction:column;justify-content:center;padding:60px 70px;position:relative;overflow:hidden;}
+.login-left::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.025) 1px,transparent 1px);background-size:44px 44px;}
+.ll-orb1{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.12) 0%,transparent 70%);top:-150px;right:-150px;pointer-events:none;}
+.ll-orb2{position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(124,131,255,.1) 0%,transparent 70%);bottom:-100px;left:-100px;pointer-events:none;}
+.ll-content{position:relative;z-index:1;}
+.ll-logo{display:flex;align-items:center;gap:14px;margin-bottom:48px;}
+.ll-logo-ic{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 0 28px rgba(0,212,255,.4);animation:logo-glow 3s ease-in-out infinite;}
+@keyframes logo-glow{0%,100%{box-shadow:0 0 18px rgba(0,212,255,.3);}50%{box-shadow:0 0 32px rgba(0,212,255,.6);}}
+.ll-logo-name{font-family:var(--display);font-size:1.5rem;color:var(--text);}
+.ll-logo-name span{color:var(--cyan);}
+.ll-logo-sub{font-family:var(--mono);font-size:.58rem;color:var(--muted);letter-spacing:.15em;}
+.ll-headline{font-family:var(--display);font-size:2.5rem;line-height:1.15;color:var(--text);margin-bottom:16px;max-width:440px;}
+.ll-headline span{color:var(--cyan);}
+.ll-tagline{font-size:.9rem;color:var(--muted);line-height:1.7;max-width:380px;margin-bottom:36px;}
+.ll-features{display:flex;flex-direction:column;gap:14px;}
+.ll-feat{display:flex;align-items:center;gap:12px;}
+.ll-feat-ic{width:36px;height:36px;border-radius:10px;flex-shrink:0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+.ll-feat-text{font-size:.8rem;color:var(--muted);}
+.ll-feat-text b{color:var(--text);display:block;font-size:.82rem;margin-bottom:1px;}
+
+/* GOOGLE CARD */
+.login-right{width:45%;background:#f8f9fa;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 40px;position:relative;overflow-y:auto;}
+.g-card{background:#fff;border-radius:28px;width:100%;max-width:420px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:40px 36px 32px;position:relative;}
+.g-step{display:none;}.g-step.active{display:block;animation:g-step-in .3s cubic-bezier(.22,1,.36,1);}
+@keyframes g-step-in{from{opacity:0;transform:translateX(14px);}to{opacity:1;transform:none;}}
+.g-logo{display:flex;align-items:center;gap:2px;justify-content:center;margin-bottom:24px;}
+.g-letter{font-size:26px;font-weight:700;line-height:1;font-family:'DM Sans',sans-serif;}
+.gl-G{color:#4285F4}.gl-o1{color:#EA4335}.gl-o2{color:#FBBC05}.gl-g{color:#4285F4}.gl-l{color:#34A853}.gl-e{color:#EA4335}
+.g-h1{font-size:22px;font-weight:400;color:#202124;text-align:center;margin-bottom:8px;font-family:'DM Sans',sans-serif;}
+.g-sub{font-size:14px;color:#5f6368;text-align:center;margin-bottom:28px;}
+.g-roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px;}
+.g-role{padding:10px 8px;border-radius:12px;border:2px solid #dadce0;background:#fafbfc;cursor:pointer;transition:all .18s;text-align:center;font-size:.78rem;color:#5f6368;}
+.g-role:hover{border-color:#4285F4;background:#e8f0fe;}
+.g-role.active{border-color:#4285F4;background:#e8f0fe;color:#1a73e8;}
+.g-role-ic{font-size:1.1rem;display:block;margin-bottom:3px;}
+.g-role-name{font-weight:600;display:block;font-size:.75rem;}
+.g-field{position:relative;margin-bottom:20px;}
+.g-field input,.g-field select{width:100%;height:52px;border:1.5px solid #dadce0;border-radius:4px;font-size:15px;font-family:'DM Sans',sans-serif;padding:14px 16px 0;outline:none;color:#202124;background:transparent;transition:border-color .18s;}
+.g-field input:focus,.g-field select:focus{border-color:#1a73e8;}
+.g-field label{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:15px;color:#5f6368;pointer-events:none;transition:all .16s ease;background:#fff;padding:0 2px;}
+.g-field input:focus+label,.g-field input:not(:placeholder-shown)+label{top:0;font-size:11px;color:#1a73e8;}
+.g-field.err input{border-color:#d93025;}
+.g-field .g-err{font-size:11px;color:#d93025;margin-top:3px;display:none;}
+.g-field.err .g-err{display:block;}
+.g-pwd-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:#5f6368;font-size:13px;background:none;border:none;}
+.g-chip{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 24px;padding:7px 16px;border:1px solid #dadce0;border-radius:20px;width:fit-content;cursor:pointer;font-size:13px;color:#202124;}
+.g-av{width:26px;height:26px;background:#1a73e8;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;}
+.g-btn-next{background:#1a73e8;color:#fff;border:none;border-radius:4px;padding:9px 26px;font-size:14px;font-weight:500;cursor:pointer;transition:background .18s,box-shadow .18s,transform .1s;box-shadow:0 1px 3px rgba(26,115,232,.3);}
+.g-btn-next:hover{background:#1557b0;}
+.g-btn-next.loading{opacity:.75;cursor:wait;}
+.g-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:5px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.g-actions{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+.g-link{font-size:13px;color:#1a73e8;text-decoration:none;font-weight:500;cursor:pointer;}
+.g-footer{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:18px;border-top:1px solid #dadce0;}
+.g-footer-links{display:flex;gap:14px;}
+.g-footer-links a{font-size:12px;color:#5f6368;text-decoration:none;}
+.g-success-ic{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#34a853,#1e8e3e);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:32px;color:#fff;box-shadow:0 4px 16px rgba(52,168,83,.35);animation:g-pop .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes g-pop{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+/* APP SHELL */
+#app{display:none;position:relative;z-index:1;height:100vh;grid-template-columns:64px 210px 1fr 320px;grid-template-rows:52px 1fr;overflow:hidden;}
+#app.visible{display:grid;}
+.rail{grid-row:1/3;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:2px;z-index:10;}
+.rail-logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:14px;box-shadow:0 0 18px rgba(0,212,255,.35);animation:logo-glow 3s ease-in-out infinite;}
+.rail-btn{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;transition:all .2s;color:var(--muted);position:relative;border:1px solid transparent;}
+.rail-btn:hover{background:var(--bg3);color:var(--text);}
+.rail-btn.on{background:var(--cyan-d);border-color:rgba(0,212,255,.2);color:var(--cyan);}
+.rail-btn.on::before{content:'';position:absolute;left:-1px;top:50%;transform:translateY(-50%);width:3px;height:18px;background:var(--cyan);border-radius:0 2px 2px 0;}
+.rail-notif{position:absolute;top:5px;right:5px;width:7px;height:7px;background:var(--rose);border-radius:50%;border:1px solid var(--bg2);}
+.rail-spacer{flex:1;}
+.sidebar{grid-row:1/3;background:rgba(8,17,30,.7);border-right:1px solid var(--border);overflow-y:auto;padding:16px 0;scrollbar-width:thin;}
+.sidebar-role-badge{margin:0 12px 16px;padding:8px 12px;border-radius:10px;background:var(--cyan-d);border:1px solid rgba(0,212,255,.2);display:flex;align-items:center;gap:8px;}
+.role-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.role-name{font-family:var(--mono);font-size:.65rem;color:var(--cyan);letter-spacing:.1em;}
+.sb-section{font-family:var(--mono);font-size:.55rem;color:var(--dim);letter-spacing:.2em;padding:10px 16px 4px;text-transform:uppercase;}
+.sb-item{display:flex;align-items:center;gap:9px;padding:8px 14px;margin:1px 8px;border-radius:8px;cursor:pointer;transition:all .2s;font-size:.78rem;color:var(--muted);border:1px solid transparent;}
+.sb-item:hover{background:var(--bg3);color:var(--text);}
+.sb-item.active{background:var(--cyan-d);border-color:rgba(0,212,255,.18);color:var(--cyan);}
+.sb-icon{font-size:.95rem;width:18px;text-align:center;}
+.sb-badge{margin-left:auto;background:var(--rose);color:#fff;font-size:.55rem;font-family:var(--mono);padding:1px 6px;border-radius:8px;}
+.topbar{grid-column:3/5;background:rgba(4,8,15,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:50;}
+.topbar-left{display:flex;align-items:center;gap:16px;}
+.page-title{font-family:var(--display);font-size:1.05rem;}
+.page-title span{color:var(--cyan);}
+.topbar-right{display:flex;align-items:center;gap:10px;}
+.status-chip{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:16px;font-family:var(--mono);font-size:.6rem;border:1px solid;}
+.chip-live{background:rgba(0,230,118,.06);border-color:rgba(0,230,118,.25);color:var(--green);}
+.chip-ai{background:var(--cyan-d);border-color:rgba(0,212,255,.25);color:var(--cyan);}
+.chip-dot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:blink 1.5s infinite;}
+.user-bar{display:flex;align-items:center;gap:8px;cursor:pointer;}
+.user-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.7rem;color:var(--bg);border:2px solid var(--border2);}
+.user-nm{font-size:.78rem;font-weight:600;}
+.user-rl{font-family:var(--mono);font-size:.58rem;color:var(--muted);}
+.logout-btn{padding:5px 12px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:var(--font);font-size:.72rem;cursor:pointer;transition:all .2s;}
+.logout-btn:hover{border-color:var(--rose);color:var(--rose);}
+.content{overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;}
+.section{display:none;}.section.active{display:flex;flex-direction:column;gap:14px;}
+
+/* PANELS */
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);}
+.pt{font-weight:600;font-size:.82rem;display:flex;align-items:center;gap:7px;}
+.pt-dot{width:7px;height:7px;border-radius:50%;}
+.pb{padding:14px 16px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.big-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;animation:card-in .4s ease both;}
+@keyframes card-in{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--sc,var(--cyan)),transparent);}
+.stat-card:hover{border-color:var(--sc,var(--cyan));transform:translateY(-2px);}
+.stat-card.c{--sc:var(--cyan);}.stat-card.g{--sc:var(--green);}.stat-card.a{--sc:var(--amber);}.stat-card.r{--sc:var(--rose);}.stat-card.v{--sc:var(--violet);}
+.stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.stat-ic{width:28px;height:28px;border-radius:7px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;font-size:.85rem;}
+.stat-badge{font-family:var(--mono);font-size:.58rem;padding:2px 7px;border-radius:8px;}
+.badge-up{background:rgba(0,230,118,.1);color:var(--green);}.badge-dn{background:rgba(255,83,112,.1);color:var(--rose);}.badge-ok{background:var(--cyan-d);color:var(--cyan);}
+.stat-val{font-family:var(--mono);font-weight:500;font-size:1.7rem;color:var(--sc,var(--cyan));line-height:1;}
+.stat-lbl{font-size:.68rem;color:var(--muted);margin-top:3px;}
+.stat-bar{height:2px;background:var(--dim);border-radius:1px;overflow:hidden;margin-top:8px;}
+.stat-fill{height:100%;background:var(--sc,var(--cyan));border-radius:1px;}
+.tabs{display:flex;gap:4px;}
+.tab{padding:3px 9px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:var(--mono);font-size:.58rem;cursor:pointer;transition:all .15s;}
+.tab.on{background:var(--cyan-d);border-color:rgba(0,212,255,.3);color:var(--cyan);}
+.data-table{width:100%;border-collapse:collapse;}
+.data-table th{font-family:var(--mono);font-size:.58rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-bottom:1px solid var(--border);text-align:left;}
+.data-table td{padding:8px 10px;font-size:.75rem;border-bottom:1px solid rgba(255,255,255,.03);}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:rgba(0,212,255,.03);}
+.td-badge{display:inline-flex;padding:2px 8px;border-radius:8px;font-family:var(--mono);font-size:.6rem;}
+.td-green{background:var(--green-d);color:var(--green);}.td-amber{background:var(--amber-d);color:var(--amber);}.td-rose{background:var(--rose-d);color:var(--rose);}.td-cyan{background:var(--cyan-d);color:var(--cyan);}.td-violet{background:var(--violet-d);color:var(--violet);}
+.prog-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.prog-lbl{font-size:.7rem;color:var(--muted);width:90px;flex-shrink:0;}
+.prog-track{flex:1;height:4px;background:var(--dim);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:2px;}
+.prog-val{font-family:var(--mono);font-size:.62rem;width:30px;text-align:right;}
+.m-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);}
+.m-row:last-child{border-bottom:none;}
+.m-ic{font-size:1.05rem;width:22px;}
+.m-inf{flex:1;}
+.m-nm{font-size:.75rem;font-weight:500;}
+.m-sub{font-family:var(--mono);font-size:.58rem;color:var(--muted);}
+.m-val{font-family:var(--mono);font-weight:500;font-size:.88rem;}
+.m-dot{width:7px;height:7px;border-radius:50%;}
+.sched-item{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);}
+.sched-item:last-child{border-bottom:none;}
+.sched-time{font-family:var(--mono);font-size:.6rem;color:var(--muted);width:45px;flex-shrink:0;padding-top:2px;}
+.sched-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.sched-txt{font-size:.72rem;}
+.sched-meta{font-family:var(--mono);font-size:.58rem;color:var(--muted);}
+.pred-card{padding:10px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;margin-bottom:7px;}
+.pred-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.pred-name{font-size:.75rem;font-weight:600;}
+.pred-risk{font-family:var(--mono);font-size:.62rem;padding:2px 8px;border-radius:8px;}
+.risk-low{background:var(--green-d);color:var(--green);}.risk-med{background:var(--amber-d);color:var(--amber);}.risk-high{background:var(--rose-d);color:var(--rose);}
+.pred-bar{height:3px;background:var(--dim);border-radius:2px;overflow:hidden;}
+.pred-fill{height:100%;border-radius:2px;}
+.patient-card{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:all .2s;margin-bottom:6px;}
+.patient-card:hover{border-color:var(--border2);}
+.patient-card.critical{border-left:3px solid var(--rose);}.patient-card.stable{border-left:3px solid var(--green);}.patient-card.watch{border-left:3px solid var(--amber);}
+.pt-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;flex-shrink:0;}
+.pt-info{flex:1;}
+.pt-name{font-size:.78rem;font-weight:600;}
+.pt-meta{font-family:var(--mono);font-size:.6rem;color:var(--muted);}
+.pt-vitals{text-align:right;}
+.pt-hr{font-family:var(--mono);font-size:.75rem;font-weight:500;}
+.pt-status{font-size:.6rem;color:var(--muted);}
+.chart-wrap{height:120px;position:relative;}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.donut-rel{position:relative;width:110px;height:110px;}
+.donut-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.donut-val{font-family:var(--mono);font-weight:500;font-size:1.4rem;color:var(--cyan);line-height:1;}
+.donut-lbl{font-family:var(--mono);font-size:.55rem;color:var(--muted);}
+
+/* ═══ REAL-TIME CHAT ═══ */
+.ai-panel{border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;}
+.ai-hdr{padding:12px 16px;border-bottom:1px solid var(--border);}
+.ai-hdr-title{display:flex;align-items:center;gap:9px;font-weight:600;font-size:.85rem;margin-bottom:3px;}
+.ai-orb{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));display:flex;align-items:center;justify-content:center;font-size:.8rem;animation:logo-glow 2.5s ease-in-out infinite;flex-shrink:0;}
+.ai-sub{font-family:var(--mono);font-size:.58rem;color:var(--cyan);margin-left:37px;}
+.ai-mode-tabs{display:flex;gap:4px;margin-top:8px;}
+.mode-tab{flex:1;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:var(--mono);font-size:.55rem;cursor:pointer;transition:all .15s;text-align:center;}
+.mode-tab.on{background:var(--cyan-d);border-color:rgba(0,212,255,.3);color:var(--cyan);}
+.ai-qbtns{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;}
+.qbtn{font-family:var(--mono);font-size:.55rem;padding:3px 8px;border-radius:14px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.qbtn:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-d);}
+.ai-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin;}
+.msg{display:flex;gap:7px;animation:msg-pop .3s cubic-bezier(.34,1.56,.64,1);}
+@keyframes msg-pop{from{opacity:0;transform:translateY(10px) scale(.97);}to{opacity:1;transform:none;}}
+.msg.user{flex-direction:row-reverse;}
+.mav{width:22px;height:22px;border-radius:50%;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;}
+.mav.bot{background:linear-gradient(135deg,var(--cyan),var(--violet));color:var(--bg);}
+.mav.usr{background:linear-gradient(135deg,var(--violet),var(--rose));color:var(--bg);}
+.mav.doc{background:linear-gradient(135deg,var(--green),var(--cyan));color:var(--bg);}
+.mav.sys{background:linear-gradient(135deg,var(--amber),var(--rose));color:var(--bg);}
+.bbl{max-width:220px;padding:8px 11px;border-radius:11px;font-size:.72rem;line-height:1.5;}
+.msg:not(.user) .bbl{background:var(--bg3);border:1px solid var(--border);border-top-left-radius:3px;}
+.msg.user .bbl{background:var(--cyan-d);border:1px solid rgba(0,212,255,.2);border-top-right-radius:3px;}
+.bbl.emergency{background:var(--rose-d)!important;border-color:rgba(255,83,112,.4)!important;border-left:3px solid var(--rose)!important;}
+.bbl.doctor-msg{background:rgba(0,230,118,.08)!important;border-color:rgba(0,230,118,.25)!important;}
+.bbl.system-msg{background:var(--amber-d)!important;border-color:rgba(255,171,64,.3)!important;}
+.mt{font-family:var(--mono);font-size:.52rem;color:var(--dim);margin-top:3px;}
+.typing{display:flex;gap:4px;align-items:center;padding:8px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;border-top-left-radius:3px;width:fit-content;}
+.td{width:4px;height:4px;border-radius:50%;background:var(--cyan);animation:tdot 1.2s infinite;}
+.td:nth-child(2){animation-delay:.2s;}.td:nth-child(3){animation-delay:.4s;}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.3;}30%{transform:translateY(-5px);opacity:1;}}
+.ai-inp-wrap{padding:10px 12px;border-top:1px solid var(--border);}
+.ai-inp-row{display:flex;gap:7px;align-items:center;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 5px 5px 12px;transition:border-color .2s;}
+.ai-inp-row:focus-within{border-color:rgba(0,212,255,.4);}
+.ai-inp{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-size:.72rem;font-family:var(--font);}
+.ai-inp::placeholder{color:var(--dim);}
+.ai-go{width:28px;height:28px;border-radius:50%;background:var(--cyan);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--bg);font-weight:700;transition:all .2s;}
+.ai-go:hover{transform:scale(1.1);box-shadow:0 0 14px rgba(0,212,255,.5);}
+.alerts-sec{border-top:1px solid var(--border);}
+.alerts-hdr{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;font-weight:600;font-size:.75rem;}
+.alert-count{font-family:var(--mono);font-size:.58rem;padding:1px 7px;border-radius:8px;background:var(--rose-d);color:var(--rose);border:1px solid rgba(255,83,112,.2);}
+.alert-row{display:flex;gap:9px;padding:8px 16px;border-top:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.alert-row:hover{background:var(--bg3);}
+.alert-row.crit{border-left:2px solid var(--rose);}.alert-row.warn{border-left:2px solid var(--amber);}.alert-row.ok{border-left:2px solid var(--green);}.alert-row.info{border-left:2px solid var(--cyan);}
+.alert-ic{font-size:.95rem;flex-shrink:0;margin-top:1px;}
+.alert-ttl{font-size:.72rem;font-weight:600;}
+.alert-body{font-family:var(--mono);font-size:.58rem;color:var(--muted);}
+
+/* ═══ EMERGENCY PANEL ═══ */
+.emergency-banner{background:linear-gradient(135deg,rgba(255,83,112,.15),rgba(255,83,112,.05));border:1px solid rgba(255,83,112,.35);border-radius:12px;padding:14px;margin-bottom:12px;animation:emergency-pulse 1s ease-in-out infinite alternate;}
+@keyframes emergency-pulse{from{box-shadow:0 0 0 0 rgba(255,83,112,.3);}to{box-shadow:0 0 0 8px rgba(255,83,112,.0);}}
+.emg-header{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.emg-icon{font-size:1.4rem;animation:shake .5s ease infinite;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-3px);}75%{transform:translateX(3px);}}
+.emg-title{font-weight:700;font-size:.9rem;color:var(--rose);}
+.emg-sub{font-family:var(--mono);font-size:.6rem;color:var(--muted);}
+.emg-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.emg-btn{padding:6px 14px;border-radius:8px;border:1px solid;font-size:.72rem;cursor:pointer;transition:all .2s;font-family:var(--font);}
+
+/* ═══ TECH STACK PANEL ═══ */
+.stack-panel{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.stack-layer{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.stack-layer:last-child{border-bottom:none;}
+.stack-layer:hover{background:var(--bg3);}
+.stack-ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.stack-info{flex:1;}
+.stack-name{font-size:.78rem;font-weight:600;}
+.stack-tech{font-family:var(--mono);font-size:.6rem;color:var(--muted);}
+.stack-status{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:.62rem;}
+.stack-dot{width:7px;height:7px;border-radius:50%;}
+
+/* ═══ EMAIL ALERT COMPOSE ═══ */
+.email-compose{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;}
+.email-field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;}
+.email-label{font-family:var(--mono);font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.email-input{background:var(--card);border:1px solid var(--border);border-radius:7px;padding:7px 10px;color:var(--text);font-family:var(--font);font-size:.75rem;outline:none;transition:border-color .2s;}
+.email-input:focus{border-color:rgba(0,212,255,.4);}
+.email-textarea{resize:none;height:70px;line-height:1.5;}
+
+/* ═══ MODAL ═══ */
+.modal-overlay{position:fixed;inset:0;z-index:2000;background:rgba(2,5,10,.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;box-shadow:0 40px 120px rgba(0,0,0,.7);transform:translateY(24px) scale(.97);transition:transform .28s cubic-bezier(.34,1.56,.64,1);overflow:hidden;max-height:90vh;overflow-y:auto;scrollbar-width:thin;}
+.modal-overlay.open .modal-box{transform:translateY(0) scale(1);}
+.modal-close{position:absolute;top:16px;right:20px;width:32px;height:32px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.modal-close:hover{background:var(--rose-d);border-color:var(--rose);color:var(--rose);}
+.form-field{display:flex;flex-direction:column;gap:5px;}
+.form-label{font-family:var(--mono);font-size:.6rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+.form-input{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:9px 12px;color:var(--text);font-family:var(--font);font-size:.8rem;outline:none;transition:border-color .2s;}
+.form-input:focus{border-color:rgba(0,212,255,.45);}
+select.form-input option{background:var(--bg3);}
+.btn-action{padding:8px 16px;border-radius:9px;border:1px solid;font-family:var(--font);font-size:.75rem;cursor:pointer;transition:all .2s;}
+.btn-primary{background:var(--cyan-d);border-color:rgba(0,212,255,.35);color:var(--cyan);}
+.btn-primary:hover{background:rgba(0,212,255,.2);}
+.btn-warn{background:var(--amber-d);border-color:rgba(255,171,64,.35);color:var(--amber);}
+.btn-danger{background:var(--rose-d);border-color:rgba(255,83,112,.35);color:var(--rose);}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--muted);}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:3000;background:var(--bg2);border:1px solid var(--border2);border-left:3px solid var(--green);padding:12px 18px;border-radius:12px;font-size:.78rem;box-shadow:0 12px 40px rgba(0,0,0,.5);transform:translateY(80px);opacity:0;transition:all .35s cubic-bezier(.34,1.56,.64,1);max-width:320px;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.error{border-left-color:var(--rose);}
+.toast.warn{border-left-color:var(--amber);}
+.toast-title{font-weight:600;margin-bottom:3px;}
+.toast-body{font-family:var(--mono);font-size:.62rem;color:var(--muted);}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(--dim);border-radius:2px;}
+
+/* ONLINE USERS */
+.online-users{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.online-user{display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:12px;background:var(--bg3);border:1px solid var(--border);font-size:.65rem;}
+.online-dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 4px var(--green);}
+
+/* PATIENT MODAL */
+.pt-modal-header{display:flex;align-items:center;gap:16px;padding:24px 28px;background:linear-gradient(135deg,rgba(0,212,255,.07),rgba(124,131,255,.05));border-bottom:1px solid var(--border);position:relative;}
+.pt-modal-av{width:60px;height:60px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.4rem;flex-shrink:0;border:2px solid var(--border2);}
+.pt-modal-name{font-family:var(--display);font-size:1.3rem;line-height:1.1;}
+.pt-modal-meta{font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:4px;display:flex;gap:14px;flex-wrap:wrap;}
+.vital-grid-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.vital-mini{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px;text-align:center;}
+.vital-mini-val{font-family:var(--mono);font-weight:500;font-size:1.1rem;line-height:1;}
+.vital-mini-lbl{font-size:.6rem;color:var(--muted);margin-top:3px;}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);}
+.info-row:last-child{border-bottom:none;}
+.info-key{font-size:.72rem;color:var(--muted);}
+.info-val{font-size:.75rem;font-weight:500;font-family:var(--mono);}
+.pt-modal-section{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;}
+.pt-modal-section.full{grid-column:1/3;}
+.pt-sec-title{font-family:var(--mono);font-size:.62rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.pt-sec-title::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cyan);}
+.pt-modal-body{padding:22px 28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.pt-modal-actions{display:flex;gap:8px;padding:16px 28px;border-top:1px solid var(--border);background:rgba(0,0,0,.15);}
+.pred-mini{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);}
+.pred-mini:last-child{border-bottom:none;}
+.pred-mini-name{font-size:.72rem;flex:1;}
+.pred-mini-bar{width:80px;height:4px;background:var(--dim);border-radius:2px;overflow:hidden;}
+.pred-mini-fill{height:100%;border-radius:2px;}
+.pred-mini-pct{font-family:var(--mono);font-size:.65rem;width:30px;text-align:right;}
+
+/* ADD PATIENT MODAL */
+.add-modal-header{padding:22px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.add-modal-title{font-family:var(--display);font-size:1.2rem;}
+.add-modal-title span{color:var(--cyan);}
+.add-form{padding:22px 28px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.add-form .form-field.full{grid-column:1/3;}
+.form-section-label{grid-column:1/3;font-family:var(--mono);font-size:.6rem;color:var(--cyan);letter-spacing:.15em;padding:6px 0 2px;border-bottom:1px solid var(--border);}
+.add-form-footer{padding:16px 28px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;}
+
+/* APPT */
+.appt-card{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.appt-card:last-child{border-bottom:none;}
+.appt-card:hover{background:rgba(0,212,255,.03);}
+.appt-date-box{width:50px;height:52px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;}
+.appt-day{font-family:var(--mono);font-size:1.2rem;font-weight:500;line-height:1;}
+.appt-mon{font-family:var(--mono);font-size:.58rem;color:var(--muted);text-transform:uppercase;margin-top:2px;}
+.appt-info{min-width:0;}
+.appt-doctor-name{font-size:.82rem;font-weight:600;}
+.appt-spec{font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:2px;}
+.appt-detail-row{display:flex;gap:10px;align-items:center;margin-top:5px;flex-wrap:wrap;}
+.appt-time-chip{font-family:var(--mono);font-size:.6rem;padding:2px 8px;border-radius:7px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);display:flex;align-items:center;gap:4px;}
+.appt-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;}
+.appt-actions-row{display:flex;gap:6px;}
+.appt-icon-btn{width:28px;height:28px;border-radius:7px;border:1px solid var(--border);background:var(--bg3);color:var(--muted);font-size:.82rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;}
+.appt-icon-btn:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-d);}
+.appt-icon-btn.del:hover{border-color:var(--rose);color:var(--rose);background:var(--rose-d);}
+.appt-stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+.appt-stat{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-align:center;}
+.appt-stat-val{font-family:var(--mono);font-size:1.2rem;font-weight:500;}
+.appt-stat-lbl{font-size:.62rem;color:var(--muted);margin-top:2px;}
+.appt-filter-bar{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.appt-filter-btn{padding:4px 12px;border-radius:16px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:var(--mono);font-size:.62rem;cursor:pointer;transition:all .15s;}
+.appt-filter-btn.on{background:var(--cyan-d);border-color:rgba(0,212,255,.3);color:var(--cyan);}
+.appt-search{margin-left:auto;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:4px 10px;color:var(--text);font-family:var(--mono);font-size:.65rem;outline:none;width:160px;}
+.appt-search:focus{border-color:rgba(0,212,255,.4);}
+
+/* APPT MODAL */
+#modal-appt .modal-box{width:680px;}
+.appt-hdr{padding:22px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(0,212,255,.06),rgba(124,131,255,.04));}
+.appt-hdr-title{font-family:var(--display);font-size:1.2rem;}
+.appt-hdr-title span{color:var(--cyan);}
+.appt-form{padding:22px 28px;display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.appt-form .form-section-label{grid-column:1/3;}
+.appt-form .form-field.full{grid-column:1/3;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen">
+  <div class="login-left">
+    <div class="ll-orb1"></div>
+    <div class="ll-orb2"></div>
+    <div class="ll-content">
+      <div class="ll-logo">
+        <div class="ll-logo-ic">⚕</div>
+        <div>
+          <div class="ll-logo-name">Kiran<span>Health</span></div>
+          <div class="ll-logo-sub">AI INTEGRATED HEALTH SYSTEM v3.0</div>
+        </div>
+      </div>
+      <div class="ll-headline">Intelligent Healthcare<br><span>Powered by AI</span></div>
+      <div class="ll-tagline">Real-time vitals, AI disease prediction, live doctor chat, emergency alerts, and IoT device sync — all in one platform.</div>
+      <div class="ll-features">
+        <div class="ll-feat"><div class="ll-feat-ic">💬</div><div class="ll-feat-text"><b>Real-Time Doctor Chat</b>Live patient ↔ AI ↔ Doctor messaging via Socket.IO</div></div>
+        <div class="ll-feat"><div class="ll-feat-ic">🚨</div><div class="ll-feat-text"><b>Emergency Alert System</b>Instant Email + SMS + WhatsApp when vitals spike</div></div>
+        <div class="ll-feat"><div class="ll-feat-ic">🤖</div><div class="ll-feat-text"><b>AI Triage Engine</b>92.3% accuracy · Claude AI integrated backend</div></div>
+        <div class="ll-feat"><div class="ll-feat-ic">🔌</div><div class="ll-feat-text"><b>Full Stack Architecture</b>Flask API · PostgreSQL · Socket.IO · IoT ready</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="g-card">
+      <div class="g-step active" id="gs1">
+        <div class="g-logo">
+          <span class="g-letter gl-G">G</span><span class="g-letter gl-o1">o</span><span class="g-letter gl-o2">o</span><span class="g-letter gl-g">g</span><span class="g-letter gl-l">l</span><span class="g-letter gl-e">e</span>
+        </div>
+        <div class="g-h1">Sign in</div>
+        <p class="g-sub">to continue to <strong>Kiran Health AI</strong></p>
+        <div class="g-roles">
+          <div class="g-role active" id="gr-admin" onclick="gSetRole('admin',this)">
+            <span class="g-role-ic">🏥</span><span class="g-role-name">Kiran Admin</span>
+            <span style="font-size:.62rem;color:#80868b;display:block;margin-top:1px;">Manage patients & system</span>
+          </div>
+          <div class="g-role" id="gr-patient" onclick="gSetRole('patient',this)">
+            <span class="g-role-ic">👤</span><span class="g-role-name">Kalai Patient</span>
+            <span style="font-size:.62rem;color:#80868b;display:block;margin-top:1px;">View my health data</span>
+          </div>
+        </div>
+        <div class="g-field" id="gfe">
+          <input type="email" id="g-email" placeholder=" " autocomplete="email" onkeydown="if(event.key==='Enter')gToPassword()"/>
+          <label for="g-email">Email or phone</label>
+          <span class="g-err">Enter a valid email address</span>
+        </div>
+        <div style="margin:14px 0 18px;padding:10px 12px;background:linear-gradient(135deg,rgba(66,133,244,.06),rgba(52,168,83,.04));border:1px solid rgba(66,133,244,.15);border-radius:10px;">
+          <div style="font-size:11px;font-weight:700;color:#1a73e8;font-family:'DM Mono',monospace;letter-spacing:.1em;margin-bottom:6px;">🔑 DEMO CREDENTIALS</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid rgba(66,133,244,.1);">
+            <span style="font-size:11px;color:#444;">🏥 Admin</span>
+            <span style="font-family:'DM Mono',monospace;font-size:10px;color:#333;">admin@kiranhealth.ai / admin123</span>
+            <button onclick="gFillDemo('admin')" style="font-size:10px;padding:2px 8px;border-radius:5px;background:rgba(66,133,244,.1);border:1px solid rgba(66,133,244,.25);color:#1a73e8;cursor:pointer;">Use</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 0;">
+            <span style="font-size:11px;color:#444;">👤 Patient</span>
+            <span style="font-family:'DM Mono',monospace;font-size:10px;color:#333;">patient@kiranhealth.ai / patient123</span>
+            <button onclick="gFillDemo('patient')" style="font-size:10px;padding:2px 8px;border-radius:5px;background:rgba(66,133,244,.1);border:1px solid rgba(66,133,244,.25);color:#1a73e8;cursor:pointer;">Use</button>
+          </div>
+        </div>
+        <div class="g-actions">
+          <span class="g-link" onclick="showToast('Demo Mode','Use provided credentials above.')">Create account</span>
+          <button class="g-btn-next" onclick="gToPassword()">Next</button>
+        </div>
+        <div class="g-footer">
+          <span style="font-size:12px;color:#5f6368;">🌐 English (India)</span>
+          <div class="g-footer-links"><a href="#">Help</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+        </div>
+      </div>
+      <div class="g-step" id="gs2">
+        <div class="g-logo"><span class="g-letter gl-G">G</span><span class="g-letter gl-o1">o</span><span class="g-letter gl-o2">o</span><span class="g-letter gl-g">g</span><span class="g-letter gl-l">l</span><span class="g-letter gl-e">e</span></div>
+        <div class="g-h1">Welcome</div>
+        <div class="g-chip" onclick="gShowStep('gs1')">
+          <div class="g-av" id="g-av-chip">U</div>
+          <span id="g-email-chip">user@email.com</span>
+          <span style="font-size:11px;color:#5f6368;">▾</span>
+        </div>
+        <div class="g-field" id="gfpwd">
+          <input type="password" id="g-pwd" placeholder=" " autocomplete="current-password" onkeydown="if(event.key==='Enter')gSignIn()"/>
+          <label for="g-pwd">Enter your password</label>
+          <button class="g-pwd-toggle" type="button" onclick="gTogglePwd()">Show</button>
+          <span class="g-err">Wrong password. Try admin123 or patient123.</span>
+        </div>
+        <div class="g-actions">
+          <span class="g-link" onclick="gShowStep('gs1')">← Back</span>
+          <button class="g-btn-next" id="g-signin-btn" onclick="gSignIn()">Sign In</button>
+        </div>
+        <div class="g-footer">
+          <span style="font-size:12px;color:#5f6368;">🌐 English (India)</span>
+          <div class="g-footer-links"><a href="#">Help</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+        </div>
+      </div>
+      <div class="g-step" id="g-done">
+        <div style="text-align:center;padding:8px 0 16px;">
+          <div class="g-success-ic">✓</div>
+          <div class="g-h1" id="g-done-title">Welcome!</div>
+          <p class="g-sub" id="g-done-sub">You're signed in</p>
+          <div style="margin:20px 0;padding:16px;background:#f8f9fa;border-radius:12px;text-align:left;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="g-av" id="g-done-av" style="width:44px;height:44px;font-size:18px;">U</div>
+              <div>
+                <div style="font-weight:600;color:#202124;font-size:14px;" id="g-done-name">User</div>
+                <div style="font-size:12px;color:#5f6368;" id="g-done-email">user@gmail.com</div>
+              </div>
+            </div>
+          </div>
+          <button class="g-btn-next" style="width:100%;" onclick="gDoneContinue()">Continue to KiranHealth</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <!-- ICON RAIL -->
+  <div class="rail">
+    <div class="rail-logo">⚕</div>
+    <div class="rail-btn on" onclick="railNav(this,'dashboard')" title="Dashboard">📊</div>
+    <div class="rail-btn" onclick="railNav(this,'vitals')" title="Vitals">❤️</div>
+    <div class="rail-btn" onclick="railNav(this,'patients')" title="Patients">👥<div class="rail-notif"></div></div>
+    <div class="rail-btn" onclick="railNav(this,'chat')" title="Live Chat">💬</div>
+    <div class="rail-btn" onclick="railNav(this,'emergency')" title="Emergency">🚨</div>
+    <div class="rail-btn" onclick="railNav(this,'ai')" title="AI Insights">🤖</div>
+    <div class="rail-btn" onclick="railNav(this,'reports')" title="Reports">📋</div>
+    <div class="rail-btn" onclick="railNav(this,'meds')" title="Medications">💊</div>
+    <div class="rail-btn" onclick="railNav(this,'appointments')" title="Appointments">📅</div>
+    <div class="rail-btn" onclick="railNav(this,'stack')" title="Tech Stack">⚙️</div>
+    <div class="rail-spacer"></div>
+    <div class="rail-btn" onclick="railNav(this,'settings')" title="Settings">🔧</div>
+  </div>
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar"></div>
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div>
+        <div class="page-title" id="page-title">Health <span>Overview</span></div>
+        <div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);" id="breadcrumb">Dashboard › Overview</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="status-chip chip-live"><div class="chip-dot"></div> LIVE</div>
+      <div class="status-chip chip-ai"><div class="chip-dot"></div> AI ACTIVE</div>
+      <div id="clock" style="font-family:var(--mono);font-size:.7rem;color:var(--muted);text-align:right;">
+        <div id="clock-t" style="color:var(--text);font-size:.8rem;"></div>
+        <div id="clock-d"></div>
+      </div>
+      <div class="user-bar">
+        <div class="user-av" id="user-av">AD</div>
+        <div><div class="user-nm" id="user-nm">Admin User</div><div class="user-rl" id="user-rl">ADMINISTRATOR</div></div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+  <!-- CENTER CONTENT -->
+  <div class="content" id="main-content">
+
+    <!-- DASHBOARD -->
+    <div class="section active" id="sec-dashboard">
+      <div class="big-stats" id="big-stats-row"></div>
+      <div style="display:grid;grid-template-columns:6fr 4fr;gap:12px;">
+        <div class="panel">
+          <div class="ph">
+            <div class="pt"><div class="pt-dot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan);"></div> Heart Rate Monitor</div>
+            <div class="tabs">
+              <button class="tab on" onclick="switchTab(this)">1H</button>
+              <button class="tab" onclick="switchTab(this)">6H</button>
+              <button class="tab" onclick="switchTab(this)">24H</button>
+              <button class="tab" onclick="switchTab(this)">7D</button>
+            </div>
+          </div>
+          <div class="pb">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;">
+              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:8px;text-align:center;"><div style="font-family:var(--mono);font-size:1.1rem;font-weight:500;color:var(--cyan)" id="hr-now">72</div><div style="font-size:.6rem;color:var(--muted)">Current BPM</div></div>
+              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:8px;text-align:center;"><div style="font-family:var(--mono);font-size:1.1rem;font-weight:500;color:var(--green)">61</div><div style="font-size:.6rem;color:var(--muted)">Min</div></div>
+              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:8px;text-align:center;"><div style="font-family:var(--mono);font-size:1.1rem;font-weight:500;color:var(--amber)">94</div><div style="font-size:.6rem;color:var(--muted)">Max</div></div>
+              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:8px;text-align:center;"><div style="font-family:var(--mono);font-size:1.1rem;font-weight:500;color:var(--violet)">71</div><div style="font-size:.6rem;color:var(--muted)">Avg</div></div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="hr-svg" width="100%" height="120" viewBox="0 0 520 120" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00d4ff" stop-opacity=".3"/><stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/></linearGradient>
+                  <filter id="gf"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <line x1="0" y1="30" x2="520" y2="30" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+                <line x1="0" y1="60" x2="520" y2="60" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+                <line x1="0" y1="90" x2="520" y2="90" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+                <path id="hr-fill" fill="url(#g1)"/>
+                <path id="hr-line" fill="none" stroke="#00d4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#gf)"/>
+                <circle id="hr-dot" r="5" fill="#00d4ff" filter="url(#gf)"/>
+                <circle id="hr-ring" r="9" fill="none" stroke="#00d4ff" stroke-width="1" opacity=".4"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--green);box-shadow:0 0 8px var(--green);"></div> AI Health Score</div></div>
+          <div class="pb">
+            <div class="donut-wrap">
+              <div class="donut-rel">
+                <svg width="110" height="110" viewBox="0 0 110 110" style="transform:rotate(-90deg)">
+                  <circle cx="55" cy="55" r="46" fill="none" stroke="var(--dim)" stroke-width="8"/>
+                  <circle cx="55" cy="55" r="46" fill="none" stroke="url(#sg)" stroke-width="8" stroke-dasharray="289" stroke-dashoffset="58" stroke-linecap="round"/>
+                  <defs><linearGradient id="sg"><stop offset="0%" stop-color="var(--cyan)"/><stop offset="100%" stop-color="var(--green)"/></linearGradient></defs>
+                </svg>
+                <div class="donut-inner"><div class="donut-val">84</div><div class="donut-lbl">/100</div></div>
+              </div>
+              <div style="text-align:center;"><div style="color:var(--green);font-weight:700;font-size:.82rem;">VERY GOOD</div><div style="font-size:.65rem;color:var(--muted);margin-top:3px;">+3 pts vs last week</div></div>
+              <div style="width:100%;">
+                <div class="prog-row"><div class="prog-lbl">Cardiovascular</div><div class="prog-track"><div class="prog-fill" style="width:92%;background:var(--rose);"></div></div><div class="prog-val" style="color:var(--rose)">92%</div></div>
+                <div class="prog-row"><div class="prog-lbl">Metabolic</div><div class="prog-track"><div class="prog-fill" style="width:78%;background:var(--cyan);"></div></div><div class="prog-val" style="color:var(--cyan)">78%</div></div>
+                <div class="prog-row"><div class="prog-lbl">Mental Wellness</div><div class="prog-track"><div class="prog-fill" style="width:85%;background:var(--violet);"></div></div><div class="prog-val" style="color:var(--violet)">85%</div></div>
+                <div class="prog-row" style="margin-bottom:0"><div class="prog-lbl">Fitness</div><div class="prog-track"><div class="prog-fill" style="width:80%;background:var(--green);"></div></div><div class="prog-val" style="color:var(--green)">80%</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel" id="panel-patients-metrics"></div>
+        <div class="panel">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--amber);box-shadow:0 0 8px var(--amber);"></div> Today's Schedule</div></div>
+          <div class="pb">
+            <div class="sched-item"><div class="sched-time">07:00</div><div class="sched-dot" style="background:var(--green);box-shadow:0 0 5px var(--green);"></div><div><div class="sched-txt">Morning Vitals Check</div><div class="sched-meta">AUTO · COMPLETED</div></div></div>
+            <div class="sched-item"><div class="sched-time">08:30</div><div class="sched-dot" style="background:var(--green);box-shadow:0 0 5px var(--green);"></div><div><div class="sched-txt">💊 Metformin 500mg</div><div class="sched-meta">TAKEN · ON TIME</div></div></div>
+            <div class="sched-item"><div class="sched-time">11:00</div><div class="sched-dot" style="background:var(--cyan);box-shadow:0 0 5px var(--cyan);"></div><div><div class="sched-txt">🏋️ Cardio Session</div><div class="sched-meta">30 MIN · PENDING</div></div></div>
+            <div class="sched-item"><div class="sched-time">14:00</div><div class="sched-dot" style="background:var(--amber);box-shadow:0 0 5px var(--amber);"></div><div><div class="sched-txt">🩺 Dr. Kiran — Telehealth</div><div class="sched-meta">IN 3H · UPCOMING</div></div></div>
+            <div class="sched-item"><div class="sched-time">20:00</div><div class="sched-dot" style="background:var(--cyan);box-shadow:0 0 5px var(--cyan);"></div><div><div class="sched-txt">💊 Lisinopril 10mg</div><div class="sched-meta">REMINDER SET</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--violet);box-shadow:0 0 8px var(--violet);"></div> AI Predictions</div><span style="font-family:var(--mono);font-size:.6rem;color:var(--violet);">92.3% accuracy</span></div>
+          <div class="pb">
+            <div class="pred-card"><div class="pred-head"><div class="pred-name">Type 2 Diabetes Risk</div><div class="pred-risk risk-low">LOW · 8%</div></div><div class="pred-bar"><div class="pred-fill" style="width:8%;background:var(--green);"></div></div></div>
+            <div class="pred-card"><div class="pred-head"><div class="pred-name">Hypertension Risk</div><div class="pred-risk risk-med">MEDIUM · 34%</div></div><div class="pred-bar"><div class="pred-fill" style="width:34%;background:var(--amber);"></div></div></div>
+            <div class="pred-card"><div class="pred-head"><div class="pred-name">Cardiac Risk Score</div><div class="pred-risk risk-low">LOW · 12%</div></div><div class="pred-bar"><div class="pred-fill" style="width:12%;background:var(--green);"></div></div></div>
+            <div class="pred-card" style="margin-bottom:0;"><div class="pred-head"><div class="pred-name">Cholesterol Alert</div><div class="pred-risk risk-med">WATCH · 28%</div></div><div class="pred-bar"><div class="pred-fill" style="width:28%;background:var(--amber);"></div></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--rose);box-shadow:0 0 8px var(--rose);"></div> Lab Results</div><span style="font-family:var(--mono);font-size:.6rem;color:var(--muted);">Last: 3 days ago</span></div>
+          <div class="pb">
+            <div class="m-row"><div class="m-ic">🩸</div><div class="m-inf"><div class="m-nm">Blood Glucose</div><div class="m-sub">70–99 mg/dL · NORMAL</div></div><div class="m-val" style="color:var(--green)">94</div><div class="m-dot" style="background:var(--green);box-shadow:0 0 5px var(--green);"></div></div>
+            <div class="m-row"><div class="m-ic">🫀</div><div class="m-inf"><div class="m-nm">Cholesterol</div><div class="m-sub">&lt;200 mg/dL · BORDERLINE</div></div><div class="m-val" style="color:var(--amber)">198</div><div class="m-dot" style="background:var(--amber);box-shadow:0 0 5px var(--amber);"></div></div>
+            <div class="m-row"><div class="m-ic">💉</div><div class="m-inf"><div class="m-nm">HbA1c</div><div class="m-sub">&lt;5.7% · NORMAL</div></div><div class="m-val" style="color:var(--green)">5.4%</div><div class="m-dot" style="background:var(--green);box-shadow:0 0 5px var(--green);"></div></div>
+            <div class="m-row"><div class="m-ic">⚖️</div><div class="m-inf"><div class="m-nm">BMI Index</div><div class="m-sub">18.5–24.9 · NORMAL</div></div><div class="m-val" style="color:var(--cyan)">22.4</div><div class="m-dot" style="background:var(--cyan);box-shadow:0 0 5px var(--cyan);"></div></div>
+            <div class="m-row"><div class="m-ic">🔬</div><div class="m-inf"><div class="m-nm">Hemoglobin</div><div class="m-sub">13.5–17.5 g/dL · NORMAL</div></div><div class="m-val" style="color:var(--green)">15.2</div><div class="m-dot" style="background:var(--green);box-shadow:0 0 5px var(--green);"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE CHAT -->
+    <div class="section" id="sec-chat">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-family:var(--display);font-size:1.1rem;">Real-Time <span style="color:var(--cyan)">Health Chat</span></div>
+          <div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);">PATIENT ↔ AI ↔ DOCTOR · SOCKET.IO POWERED</div>
+        </div>
+        <div class="online-users">
+          <div class="online-user"><div class="online-dot"></div>🤖 KiranAI</div>
+          <div class="online-user"><div class="online-dot"></div>🩺 Dr. Kiran</div>
+          <div class="online-user"><div class="online-dot"></div>👤 Kalai (You)</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;height:calc(100vh - 200px);">
+        <!-- MAIN CHAT WINDOW -->
+        <div class="panel" style="display:flex;flex-direction:column;overflow:hidden;">
+          <div class="ph">
+            <div class="pt"><div class="pt-dot" style="background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 1s infinite;"></div> Live Channel — General Health</div>
+            <div style="display:flex;gap:6px;">
+              <button onclick="simulateDoctorMsg()" style="padding:4px 10px;border-radius:7px;background:var(--green-d);border:1px solid rgba(0,230,118,.3);color:var(--green);font-size:.65rem;cursor:pointer;">🩺 Doctor Reply</button>
+              <button onclick="simulateEmergency()" style="padding:4px 10px;border-radius:7px;background:var(--rose-d);border:1px solid rgba(255,83,112,.3);color:var(--rose);font-size:.65rem;cursor:pointer;">🚨 Emergency Alert</button>
+            </div>
+          </div>
+          <div id="chat-msgs" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;">
+            <div style="text-align:center;font-family:var(--mono);font-size:.58rem;color:var(--dim);padding:8px;">── SESSION STARTED · ENCRYPTED ──</div>
+          </div>
+          <div style="padding:12px 16px;border-top:1px solid var(--border);">
+            <div style="display:flex;gap:8px;margin-bottom:8px;">
+              <button class="mode-tab on" id="chat-mode-ai" onclick="setChatMode('ai',this)">🤖 AI Triage</button>
+              <button class="mode-tab" id="chat-mode-doc" onclick="setChatMode('doctor',this)">🩺 Doctor</button>
+              <button class="mode-tab" id="chat-mode-emg" onclick="setChatMode('emergency',this)" style="border-color:rgba(255,83,112,.3);color:var(--rose);">🚨 Emergency</button>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <input id="chat-inp" class="email-input" style="flex:1;padding:10px 14px;border-radius:12px;" placeholder="Type your health question or message…" onkeydown="if(event.key==='Enter')sendChat()"/>
+              <button onclick="sendChat()" style="padding:10px 18px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--violet));border:none;color:var(--bg);font-weight:700;font-size:.8rem;cursor:pointer;">Send</button>
+            </div>
+            <div style="font-family:var(--mono);font-size:.58rem;color:var(--dim);margin-top:6px;">🔒 End-to-end encrypted · HIPAA compliant · Socket.IO + WebRTC</div>
+          </div>
+        </div>
+        <!-- CHAT SIDEBAR -->
+        <div style="display:flex;flex-direction:column;gap:12px;overflow-y:auto;">
+          <div class="panel">
+            <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan);"></div> Quick Symptoms</div></div>
+            <div class="pb" style="display:flex;flex-direction:column;gap:6px;">
+              <button onclick="sendQuick('I have chest pain and shortness of breath')" style="padding:8px 12px;border-radius:8px;background:var(--rose-d);border:1px solid rgba(255,83,112,.3);color:var(--rose);font-size:.7rem;cursor:pointer;text-align:left;">🫀 Chest Pain</button>
+              <button onclick="sendQuick('My blood pressure is very high today 180/110')" style="padding:8px 12px;border-radius:8px;background:var(--amber-d);border:1px solid rgba(255,171,64,.3);color:var(--amber);font-size:.7rem;cursor:pointer;text-align:left;">🩸 High BP Alert</button>
+              <button onclick="sendQuick('I feel dizzy and lightheaded')" style="padding:8px 12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:.7rem;cursor:pointer;text-align:left;">😵 Dizziness</button>
+              <button onclick="sendQuick('I forgot to take my Metformin today')" style="padding:8px 12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:.7rem;cursor:pointer;text-align:left;">💊 Missed Medication</button>
+              <button onclick="sendQuick('My blood sugar reading is 280 mg/dL')" style="padding:8px 12px;border-radius:8px;background:var(--amber-d);border:1px solid rgba(255,171,64,.3);color:var(--amber);font-size:.7rem;cursor:pointer;text-align:left;">🧪 High Glucose</button>
+              <button onclick="sendQuick('I have severe headache and blurred vision')" style="padding:8px 12px;border-radius:8px;background:var(--rose-d);border:1px solid rgba(255,83,112,.3);color:var(--rose);font-size:.7rem;cursor:pointer;text-align:left;">🚨 Severe Headache</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--violet);box-shadow:0 0 8px var(--violet);"></div> Today's Vitals</div></div>
+            <div class="pb">
+              <div class="m-row"><div class="m-ic">💓</div><div class="m-inf"><div class="m-nm">Heart Rate</div></div><div class="m-val" style="color:var(--green)" id="chat-hr">72 BPM</div></div>
+              <div class="m-row"><div class="m-ic">🩸</div><div class="m-inf"><div class="m-nm">Blood Pressure</div></div><div class="m-val" style="color:var(--cyan)">120/80</div></div>
+              <div class="m-row"><div class="m-ic">🌬️</div><div class="m-inf"><div class="m-nm">SpO₂</div></div><div class="m-val" style="color:var(--green)">98.6%</div></div>
+              <div class="m-row"><div class="m-ic">🌡️</div><div class="m-inf"><div class="m-nm">Temperature</div></div><div class="m-val" style="color:var(--cyan)">98.2°F</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMERGENCY ALERTS -->
+    <div class="section" id="sec-emergency">
+      <div style="font-family:var(--display);font-size:1.1rem;">Emergency <span style="color:var(--rose)">Alert System</span></div>
+
+      <!-- ACTIVE EMERGENCY -->
+      <div class="emergency-banner" id="active-emergency" style="display:none;">
+        <div class="emg-header">
+          <span class="emg-icon">🚨</span>
+          <div>
+            <div class="emg-title">CRITICAL ALERT — IMMEDIATE ACTION REQUIRED</div>
+            <div class="emg-sub" id="emg-patient-info">Patient: Sarah Chen · BP: 180/110 mmHg</div>
+          </div>
+        </div>
+        <div style="font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-bottom:12px;" id="emg-detail">Hypertensive crisis detected. Automatic alerts dispatched to emergency contacts.</div>
+        <div class="emg-actions">
+          <button class="emg-btn btn-danger" onclick="sendEmergencyEmail()">📧 Send Emergency Email</button>
+          <button class="emg-btn btn-warn" onclick="sendSMS()">📱 Send SMS</button>
+          <button class="emg-btn" style="background:var(--violet-d);border-color:rgba(124,131,255,.3);color:var(--violet);" onclick="sendWhatsApp()">💬 WhatsApp Alert</button>
+          <button class="emg-btn btn-primary" onclick="callAmbulance()">🚑 Dispatch Ambulance</button>
+          <button class="emg-btn btn-ghost" onclick="resolveEmergency()">✓ Mark Resolved</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- TRIGGER EMERGENCY -->
+        <div class="panel">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--rose);box-shadow:0 0 8px var(--rose);"></div> Trigger Emergency Alert</div></div>
+          <div class="pb">
+            <div style="display:grid;gap:10px;">
+              <div class="form-field">
+                <label class="form-label">Patient</label>
+                <select class="form-input" id="emg-pt-sel">
+                  <option value="Sarah Chen|NX-1203">Sarah Chen — Hypertension (CRITICAL)</option>
+                  <option value="John Patel|NX-0847">John Patel — Cardiac Risk</option>
+                  <option value="Alex Morgan|NX-2847">Alex Morgan — Diabetes</option>
+                  <option value="James Liu|NX-3341">James Liu — Sleep Apnea</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Alert Type</label>
+                <select class="form-input" id="emg-type">
+                  <option>🫀 Cardiac Event — Chest Pain</option>
+                  <option>🩸 Hypertensive Crisis — BP Spike</option>
+                  <option>🧪 Diabetic Emergency — Glucose Extreme</option>
+                  <option>🌬️ Respiratory Distress — SpO₂ Drop</option>
+                  <option>😵 Neurological — Stroke Symptoms</option>
+                  <option>💊 Medication Overdose / Missed Critical Dose</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Critical Reading</label>
+                <input class="form-input" id="emg-reading" placeholder="e.g. BP: 195/120, HR: 145 BPM, SpO₂: 88%"/>
+              </div>
+              <div class="form-field">
+                <label class="form-label">Alert Channels</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <label style="display:flex;align-items:center;gap:5px;font-size:.75rem;cursor:pointer;"><input type="checkbox" id="ch-email" checked> 📧 Email</label>
+                  <label style="display:flex;align-items:center;gap:5px;font-size:.75rem;cursor:pointer;"><input type="checkbox" id="ch-sms" checked> 📱 SMS</label>
+                  <label style="display:flex;align-items:center;gap:5px;font-size:.75rem;cursor:pointer;"><input type="checkbox" id="ch-wa"> 💬 WhatsApp</label>
+                  <label style="display:flex;align-items:center;gap:5px;font-size:.75rem;cursor:pointer;"><input type="checkbox" id="ch-push"> 🔔 Push</label>
+                </div>
+              </div>
+              <button onclick="triggerEmergency()" style="padding:10px;border-radius:10px;background:var(--rose-d);border:1px solid rgba(255,83,112,.4);color:var(--rose);font-family:var(--font);font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='rgba(255,83,112,.25)'" onmouseout="this.style.background='var(--rose-d)'">🚨 Trigger Emergency Alert</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- EMAIL ALERT COMPOSE -->
+        <div class="panel">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--amber);box-shadow:0 0 8px var(--amber);"></div> Email Alert Composer</div></div>
+          <div class="pb">
+            <div class="email-compose">
+              <div class="email-field">
+                <label class="email-label">To (Emergency Contacts)</label>
+                <input class="email-input" id="em-to" value="doctor@kiranhealth.ai, emergency@hospital.in" placeholder="doctor@hospital.com"/>
+              </div>
+              <div class="email-field">
+                <label class="email-label">CC</label>
+                <input class="email-input" id="em-cc" value="admin@kiranhealth.ai" placeholder="cc@hospital.com"/>
+              </div>
+              <div class="email-field">
+                <label class="email-label">Subject</label>
+                <input class="email-input" id="em-subj" value="🚨 URGENT: Patient Health Alert — Kiran Health AI"/>
+              </div>
+              <div class="email-field">
+                <label class="email-label">Message</label>
+                <textarea class="email-input email-textarea" id="em-body">URGENT HEALTH ALERT from Kiran Health AI System
+
+Patient: Sarah Chen (#NX-1203)
+Alert: Hypertensive Crisis Detected
+Reading: BP 180/110 mmHg (CRITICAL RANGE)
+Time: ${new Date().toLocaleString()}
+Location: Home Monitoring Device
+
+AI Assessment: IMMEDIATE MEDICAL ATTENTION REQUIRED
+
+Recommended Actions:
+1. Call patient immediately: +91-98765-43210
+2. Dispatch emergency services if unresponsive
+3. Review medication compliance
+
+— Kiran Health AI System</textarea>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button onclick="sendEmailAlert()" style="flex:1;padding:9px;border-radius:9px;background:var(--amber-d);border:1px solid rgba(255,171,64,.35);color:var(--amber);font-size:.75rem;cursor:pointer;">📧 Send Email Alert</button>
+              <button onclick="previewEmail()" style="padding:9px 14px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:.75rem;cursor:pointer;">👁 Preview</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERT HISTORY -->
+      <div class="panel">
+        <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan);"></div> Alert History</div></div>
+        <div class="pb" style="padding:0;">
+          <table class="data-table" id="alert-history-table">
+            <thead><tr><th>TIME</th><th>PATIENT</th><th>ALERT TYPE</th><th>READING</th><th>CHANNELS</th><th>STATUS</th></tr></thead>
+            <tbody id="alert-history-body">
+              <tr><td style="font-family:var(--mono);font-size:.65rem;color:var(--muted)">Today 09:14</td><td>Sarah Chen</td><td>🩸 BP Spike</td><td style="font-family:var(--mono);color:var(--rose)">180/110</td><td>Email · SMS</td><td><span class="td-badge td-amber">Acknowledged</span></td></tr>
+              <tr><td style="font-family:var(--mono);font-size:.65rem;color:var(--muted)">Yesterday 23:40</td><td>John Patel</td><td>💓 High HR</td><td style="font-family:var(--mono);color:var(--amber)">115 BPM</td><td>Email · Push</td><td><span class="td-badge td-green">Resolved</span></td></tr>
+              <tr><td style="font-family:var(--mono);font-size:.65rem;color:var(--muted)">Mar 14 14:22</td><td>Alex Morgan</td><td>🧪 Glucose High</td><td style="font-family:var(--mono);color:var(--amber)">245 mg/dL</td><td>Email · SMS · WhatsApp</td><td><span class="td-badge td-green">Resolved</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- PATIENTS -->
+    <div class="section" id="sec-patients">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-family:var(--display);font-size:1.1rem;">Patient <span style="color:var(--cyan)">Management</span></div>
+          <div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);">48 REGISTERED · 12 ACTIVE TODAY</div>
+        </div>
+        <button onclick="openAddPatient()" style="padding:8px 16px;border-radius:10px;background:var(--cyan-d);border:1px solid rgba(0,212,255,.3);color:var(--cyan);font-family:var(--font);font-size:.78rem;cursor:pointer;">+ Add Patient</button>
+      </div>
+      <div class="panel">
+        <div class="ph">
+          <div class="pt"><div class="pt-dot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan);"></div> Patient Registry</div>
+          <input placeholder="Search patients..." style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:4px 10px;color:var(--text);font-family:var(--mono);font-size:.65rem;outline:none;width:180px;" oninput="filterPatients(this.value)"/>
+        </div>
+        <div class="pb" style="padding:0;">
+          <table class="data-table">
+            <thead><tr><th>PATIENT</th><th>ID</th><th>AGE</th><th>CONDITION</th><th>HEART RATE</th><th>BMI</th><th>AI RISK</th><th>STATUS</th><th>ACTION</th></tr></thead>
+            <tbody id="patient-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI INSIGHTS -->
+    <div class="section" id="sec-ai">
+      <div style="font-family:var(--display);font-size:1.1rem;">AI <span style="color:var(--cyan)">Intelligence Hub</span></div>
+      <div class="three-col">
+        <div class="panel" style="grid-column:1/3;">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--violet);box-shadow:0 0 8px var(--violet);"></div> Disease Risk Analysis</div></div>
+          <div class="pb">
+            <table class="data-table">
+              <thead><tr><th>CONDITION</th><th>PATIENTS AT RISK</th><th>RISK LEVEL</th><th>TREND</th><th>AI CONFIDENCE</th></tr></thead>
+              <tbody>
+                <tr><td>Type 2 Diabetes</td><td>8 / 48</td><td><span class="td-badge td-amber">MODERATE</span></td><td style="color:var(--green)">↓ Decreasing</td><td><span class="td-badge td-green">94.2%</span></td></tr>
+                <tr><td>Hypertension</td><td>12 / 48</td><td><span class="td-badge td-rose">HIGH</span></td><td style="color:var(--rose)">↑ Increasing</td><td><span class="td-badge td-green">91.8%</span></td></tr>
+                <tr><td>Cardiac Risk</td><td>5 / 48</td><td><span class="td-badge td-amber">MODERATE</span></td><td style="color:var(--cyan)">→ Stable</td><td><span class="td-badge td-green">89.5%</span></td></tr>
+                <tr><td>Obesity</td><td>7 / 48</td><td><span class="td-badge td-amber">MODERATE</span></td><td style="color:var(--green)">↓ Decreasing</td><td><span class="td-badge td-green">96.1%</span></td></tr>
+                <tr><td>Anemia</td><td>3 / 48</td><td><span class="td-badge td-cyan">LOW</span></td><td style="color:var(--cyan)">→ Stable</td><td><span class="td-badge td-green">88.7%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--green);box-shadow:0 0 8px var(--green);"></div> Model Performance</div></div>
+          <div class="pb">
+            <div class="prog-row"><div class="prog-lbl">Random Forest</div><div class="prog-track"><div class="prog-fill" style="width:92%;background:var(--green);"></div></div><div class="prog-val" style="color:var(--green)">92%</div></div>
+            <div class="prog-row"><div class="prog-lbl">Logistic Reg.</div><div class="prog-track"><div class="prog-fill" style="width:88%;background:var(--cyan);"></div></div><div class="prog-val" style="color:var(--cyan)">88%</div></div>
+            <div class="prog-row"><div class="prog-lbl">KNN</div><div class="prog-track"><div class="prog-fill" style="width:85%;background:var(--violet);"></div></div><div class="prog-val" style="color:var(--violet)">85%</div></div>
+            <div class="prog-row" style="margin-bottom:0"><div class="prog-lbl">Decision Tree</div><div class="prog-track"><div class="prog-fill" style="width:83%;background:var(--amber);"></div></div><div class="prog-val" style="color:var(--amber)">83%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="section" id="sec-reports">
+      <div style="font-family:var(--display);font-size:1.1rem;">Medical <span style="color:var(--cyan)">Reports</span></div>
+      <div class="panel">
+        <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan);"></div> Report History</div><button onclick="showToast('PDF Generating','Creating patient health report...')" style="padding:5px 12px;border-radius:8px;background:var(--cyan-d);border:1px solid rgba(0,212,255,.3);color:var(--cyan);font-family:var(--font);font-size:.72rem;cursor:pointer;">📥 Export PDF</button></div>
+        <div class="pb" style="padding:0;">
+          <table class="data-table">
+            <thead><tr><th>REPORT ID</th><th>PATIENT</th><th>TYPE</th><th>DATE</th><th>AI SUMMARY</th><th>STATUS</th></tr></thead>
+            <tbody>
+              <tr><td style="font-family:var(--mono);color:var(--cyan)">#RPT-2847</td><td>Alex Morgan</td><td>Monthly Review</td><td>Mar 15, 2025</td><td>All vitals stable. Cholesterol borderline.</td><td><span class="td-badge td-green">Complete</span></td></tr>
+              <tr><td style="font-family:var(--mono);color:var(--cyan)">#RPT-2846</td><td>Sarah Chen</td><td>Lab Results</td><td>Mar 14, 2025</td><td>Glucose elevated. HbA1c within range.</td><td><span class="td-badge td-green">Complete</span></td></tr>
+              <tr><td style="font-family:var(--mono);color:var(--cyan)">#RPT-2845</td><td>John Patel</td><td>Cardiac Review</td><td>Mar 13, 2025</td><td>High BP detected. Medication adjusted.</td><td><span class="td-badge td-amber">Review</span></td></tr>
+              <tr><td style="font-family:var(--mono);color:var(--cyan)">#RPT-2844</td><td>Maria Santos</td><td>BMI Assessment</td><td>Mar 12, 2025</td><td>BMI improved from 27.2 to 26.8.</td><td><span class="td-badge td-green">Complete</span></td></tr>
+              <tr><td style="font-family:var(--mono);color:var(--cyan)">#RPT-2843</td><td>James Liu</td><td>Sleep Analysis</td><td>Mar 11, 2025</td><td>Sleep apnea risk. Referral issued.</td><td><span class="td-badge td-rose">Action Needed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEDICATIONS -->
+    <div class="section" id="sec-meds">
+      <div style="font-family:var(--display);font-size:1.1rem;">Medication <span style="color:var(--cyan)">Management</span></div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--amber);box-shadow:0 0 8px var(--amber);"></div> Active Prescriptions</div></div>
+          <div class="pb" style="padding:0;">
+            <table class="data-table">
+              <thead><tr><th>MEDICATION</th><th>DOSE</th><th>FREQUENCY</th><th>REFILL</th><th>STATUS</th></tr></thead>
+              <tbody>
+                <tr><td>💊 Metformin</td><td>500mg</td><td>Twice daily</td><td>15 days</td><td><span class="td-badge td-green">Active</span></td></tr>
+                <tr><td>💊 Lisinopril</td><td>10mg</td><td>Once daily</td><td>8 days</td><td><span class="td-badge td-amber">Refill Soon</span></td></tr>
+                <tr><td>💊 Atorvastatin</td><td>20mg</td><td>Once nightly</td><td>22 days</td><td><span class="td-badge td-green">Active</span></td></tr>
+                <tr><td>💊 Vitamin D3</td><td>2000 IU</td><td>Once daily</td><td>30 days</td><td><span class="td-badge td-green">Active</span></td></tr>
+                <tr><td>💊 Omega-3</td><td>1000mg</td><td>Twice daily</td><td>5 days</td><td><span class="td-badge td-rose">Refill Now</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--green);box-shadow:0 0 8px var(--green);"></div> Today's Adherence</div></div>
+          <div class="pb">
+            <div style="text-align:center;margin-bottom:14px;"><div style="font-family:var(--mono);font-size:2.5rem;font-weight:500;color:var(--green)">75%</div><div style="font-size:.7rem;color:var(--muted)">Today's adherence rate</div></div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:.75rem;">💊 Metformin AM</span><button onclick="toggleMed(this)" style="padding:4px 10px;border-radius:6px;background:var(--green-d);border:1px solid rgba(0,230,118,.3);color:var(--green);font-size:.65rem;cursor:pointer;">✓ Taken</button></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:.75rem;">💊 Lisinopril AM</span><button onclick="toggleMed(this)" style="padding:4px 10px;border-radius:6px;background:var(--green-d);border:1px solid rgba(0,230,118,.3);color:var(--green);font-size:.65rem;cursor:pointer;">✓ Taken</button></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);"><span style="font-size:.75rem;">💊 Omega-3 AM</span><button onclick="toggleMed(this)" style="padding:4px 10px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:.65rem;cursor:pointer;">Mark Taken</button></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;"><span style="font-size:.75rem;">💊 Atorvastatin PM</span><button onclick="toggleMed(this)" style="padding:4px 10px;border-radius:6px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);font-size:.65rem;cursor:pointer;">Mark Taken</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPOINTMENTS -->
+    <div class="section" id="sec-appointments">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-family:var(--display);font-size:1.1rem;">Appointment <span style="color:var(--cyan)">Scheduler</span></div>
+          <div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-top:3px;">AI-OPTIMIZED SCHEDULING · REAL-TIME SLOTS</div>
+        </div>
+        <button onclick="openBookAppt()" style="padding:8px 18px;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--violet));border:none;color:var(--bg);font-family:var(--font);font-size:.8rem;font-weight:700;cursor:pointer;">+ Book Appointment</button>
+      </div>
+      <div class="appt-stats-strip">
+        <div class="appt-stat"><div class="appt-stat-val" style="color:var(--cyan)" id="appt-total">5</div><div class="appt-stat-lbl">Total</div></div>
+        <div class="appt-stat"><div class="appt-stat-val" style="color:var(--amber)" id="appt-today-cnt">2</div><div class="appt-stat-lbl">Today</div></div>
+        <div class="appt-stat"><div class="appt-stat-val" style="color:var(--green)" id="appt-confirmed">3</div><div class="appt-stat-lbl">Confirmed</div></div>
+        <div class="appt-stat"><div class="appt-stat-val" style="color:var(--violet)" id="appt-telehealth">2</div><div class="appt-stat-lbl">Telehealth</div></div>
+      </div>
+      <div class="panel">
+        <div class="appt-filter-bar">
+          <button class="appt-filter-btn on" onclick="filterAppts('all',this)">All</button>
+          <button class="appt-filter-btn" onclick="filterAppts('today',this)">Today</button>
+          <button class="appt-filter-btn" onclick="filterAppts('upcoming',this)">Upcoming</button>
+          <button class="appt-filter-btn" onclick="filterAppts('telehealth',this)">Telehealth</button>
+          <input class="appt-search" placeholder="Search…" oninput="searchAppts(this.value)"/>
+        </div>
+        <div id="appt-list-container"></div>
+      </div>
+    </div>
+
+    <!-- TECH STACK -->
+    <div class="section" id="sec-stack">
+      <div style="font-family:var(--display);font-size:1.1rem;">System <span style="color:var(--cyan)">Architecture</span></div>
+      <div class="two-col">
+        <div class="stack-panel">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan);"></div> Backend Stack</div></div>
+          <div class="stack-layer" onclick="showStackDetail('frontend')">
+            <div class="stack-ic" style="background:rgba(0,212,255,.1);">⚛️</div>
+            <div class="stack-info"><div class="stack-name">Frontend — React / HTML5</div><div class="stack-tech">React 18 · Tailwind CSS · Vite · Socket.IO Client</div></div>
+            <div class="stack-status"><div class="stack-dot" style="background:var(--green);box-shadow:0 0 5px var(--green);"></div><span style="color:var(--green);font-size:.6rem;">LIVE</span></div>
+          </div>
+          <div class="stack-layer" onclick="showStackDetail('api')">
+            <div class="stack-ic" style="background:rgba(124,131,255,.1);">🐍</div>
+            <div class="stack-info"><div class="stack-name">Backend API — FastAPI / Flask</div><div class="stack-tech">Python 3.11 · RESTful API · JWT Auth · CORS</div></div>
+            <div class="stack-status"><div class="stack-dot" style="background:var(--green);box-shadow:0 0 5px var(--green);"></div><span style="color:var(--green);font-size:.6rem;">RUNNING</span></div>
+          </div>
+          <div class="stack-layer" onclick="showStackDetail('ai')">
+            <div class="stack-ic" style="background:rgba(0,230,118,.1);">🤖</div>
+            <div class="stack-info"><div class="stack-name">AI Engine — Claude + ML Models</div><div class="stack-tech">Claude claude-sonnet-4-20250514 · Random Forest · Scikit-learn · Pandas</div></div>
+            <div class="stack-status"><div class="stack-dot" style="background:var(--green);box-shadow:0 0 5px var(--green);"></div><span style="color:var(--green);font-size:.6rem;">92.3%</span></div>
+          </div>
+          <div class="stack-layer" onclick="showStackDetail('db')">
+            <div class="stack-ic" style="background:rgba(255,171,64,.1);">🗄️</div>
+            <div class="stack-info"><div class="stack-name">Database — PostgreSQL + Redis</div><div class="stack-tech">PostgreSQL 15 · SQLAlchemy ORM · Redis Cache · Backup daily</div></div>
+            <div class="stack-status"><div class="stack-dot" style="background:var(--green);box-shadow:0 0 5px var(--green);"></div><span style="color:var(--green);font-size:.6rem;">ONLINE</span></div>
+          </div>
+          <div class="stack-layer" onclick="showStackDetail('realtime')">
+            <div class="stack-ic" style="background:rgba(0,212,255,.1);">⚡</div>
+            <div class="stack-info"><div class="stack-name">Real-Time — Socket.IO + WebRTC</div><div class="stack-tech">Socket.IO 4.x · WebRTC · Redis Pub/Sub · Event-driven</div></div>
+            <div class="stack-status"><div class="stack-dot" style="background:var(--green);box-shadow:0 0 5px var(--green);"></div><span style="color:var(--green);font-size:.6rem;">CONNECTED</span></div>
+          </div>
+          <div class="stack-layer" onclick="showStackDetail('alerts')">
+            <div class="stack-ic" style="background:rgba(255,83,112,.1);">🚨</div>
+            <div class="stack-info"><div class="stack-name">Alert System — Multi-Channel</div><div class="stack-tech">SendGrid Email · Twilio SMS · WhatsApp Business API · FCM Push</div></div>
+            <div class="stack-status"><div class="stack-dot" style="background:var(--amber);box-shadow:0 0 5px var(--amber);"></div><span style="color:var(--amber);font-size:.6rem;">STANDBY</span></div>
+          </div>
+          <div class="stack-layer" onclick="showStackDetail('iot')">
+            <div class="stack-ic" style="background:rgba(124,131,255,.1);">📡</div>
+            <div class="stack-info"><div class="stack-name">IoT Layer — Device Integration</div><div class="stack-tech">MQTT Broker · Raspberry Pi · Smart BP Monitor · SpO₂ Sensor</div></div>
+            <div class="stack-status"><div class="stack-dot" style="background:var(--dim);box-shadow:0 0 5px var(--dim);"></div><span style="color:var(--muted);font-size:.6rem;">OFFLINE</span></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="panel">
+            <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--violet);box-shadow:0 0 8px var(--violet);"></div> Architecture Flow</div></div>
+            <div class="pb" style="font-family:var(--mono);font-size:.65rem;line-height:2;color:var(--muted);">
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <div style="display:flex;align-items:center;gap:8px;"><div style="width:8px;height:8px;border-radius:2px;background:var(--cyan);"></div><span style="color:var(--text);">React Frontend</span></div>
+                <div style="color:var(--dim);padding-left:20px;">↓ HTTP / WebSocket</div>
+                <div style="display:flex;align-items:center;gap:8px;"><div style="width:8px;height:8px;border-radius:2px;background:var(--violet);"></div><span style="color:var(--text);">FastAPI Backend</span></div>
+                <div style="color:var(--dim);padding-left:20px;">↓ Internal API call</div>
+                <div style="display:flex;align-items:center;gap:8px;"><div style="width:8px;height:8px;border-radius:2px;background:var(--green);"></div><span style="color:var(--text);">Claude AI Engine</span></div>
+                <div style="color:var(--dim);padding-left:20px;">↓ ML Inference</div>
+                <div style="display:flex;align-items:center;gap:8px;"><div style="width:8px;height:8px;border-radius:2px;background:var(--amber);"></div><span style="color:var(--text);">PostgreSQL + Redis</span></div>
+                <div style="color:var(--dim);padding-left:20px;">↓ If anomaly detected</div>
+                <div style="display:flex;align-items:center;gap:8px;"><div style="width:8px;height:8px;border-radius:2px;background:var(--rose);"></div><span style="color:var(--text);">Alert System (Email/SMS)</span></div>
+                <div style="color:var(--dim);padding-left:20px;">↓ IoT Device data</div>
+                <div style="display:flex;align-items:center;gap:8px;"><div style="width:8px;height:8px;border-radius:2px;background:var(--dim);"></div><span style="color:var(--muted);">MQTT Broker → Sensors</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--rose);box-shadow:0 0 8px var(--rose);"></div> System Health</div></div>
+            <div class="pb">
+              <div class="prog-row"><div class="prog-lbl">API Uptime</div><div class="prog-track"><div class="prog-fill" style="width:99.9%;background:var(--green);"></div></div><div class="prog-val" style="color:var(--green)">99.9%</div></div>
+              <div class="prog-row"><div class="prog-lbl">DB Performance</div><div class="prog-track"><div class="prog-fill" style="width:94%;background:var(--cyan);"></div></div><div class="prog-val" style="color:var(--cyan)">94%</div></div>
+              <div class="prog-row"><div class="prog-lbl">AI Model Load</div><div class="prog-track"><div class="prog-fill" style="width:67%;background:var(--violet);"></div></div><div class="prog-val" style="color:var(--violet)">67%</div></div>
+              <div class="prog-row" style="margin-bottom:0"><div class="prog-lbl">Alert Queue</div><div class="prog-track"><div class="prog-fill" style="width:12%;background:var(--amber);"></div></div><div class="prog-val" style="color:var(--amber)">12%</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="section" id="sec-settings">
+      <div style="font-family:var(--display);font-size:1.1rem;">System <span style="color:var(--cyan)">Settings</span></div>
+      <div class="two-col">
+        <div class="panel">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan);"></div> Profile Settings</div></div>
+          <div class="pb">
+            <div style="display:grid;gap:10px;">
+              <div><div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-bottom:5px;">FULL NAME</div><input value="Dr. Kiran Admin" class="form-input" style="width:100%;"/></div>
+              <div><div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-bottom:5px;">EMAIL</div><input value="admin@kiranhealth.ai" class="form-input" style="width:100%;"/></div>
+              <div><div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-bottom:5px;">HOSPITAL</div><input value="Kiran Multi-Specialty Hospital, Chennai" class="form-input" style="width:100%;"/></div>
+              <button onclick="showToast('Profile Saved','Settings updated successfully.')" style="padding:9px;border-radius:10px;background:var(--cyan-d);border:1px solid rgba(0,212,255,.3);color:var(--cyan);font-family:var(--font);font-size:.78rem;cursor:pointer;">Save Changes</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--amber);box-shadow:0 0 8px var(--amber);"></div> Notification Settings</div></div>
+          <div class="pb">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);"><div><div style="font-size:.78rem;font-weight:500;">AI Health Alerts</div><div style="font-size:.62rem;color:var(--muted);">Anomaly detection notifications</div></div><div onclick="toggleSwitch(this)" style="width:38px;height:20px;background:var(--cyan);border-radius:10px;cursor:pointer;position:relative;"><div style="width:16px;height:16px;background:white;border-radius:50%;position:absolute;top:2px;right:2px;transition:.2s;"></div></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);"><div><div style="font-size:.78rem;font-weight:500;">Emergency Email Alerts</div><div style="font-size:.62rem;color:var(--muted);">Critical vitals → Email dispatch</div></div><div onclick="toggleSwitch(this)" style="width:38px;height:20px;background:var(--cyan);border-radius:10px;cursor:pointer;position:relative;"><div style="width:16px;height:16px;background:white;border-radius:50%;position:absolute;top:2px;right:2px;transition:.2s;"></div></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);"><div><div style="font-size:.78rem;font-weight:500;">IoT Device Sync</div><div style="font-size:.62rem;color:var(--muted);">Wearable data integration</div></div><div onclick="toggleSwitch(this)" style="width:38px;height:20px;background:var(--dim);border-radius:10px;cursor:pointer;position:relative;"><div style="width:16px;height:16px;background:white;border-radius:50%;position:absolute;top:2px;left:2px;transition:.2s;"></div></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;"><div><div style="font-size:.78rem;font-weight:500;">Socket.IO Real-Time Chat</div><div style="font-size:.62rem;color:var(--muted);">Live patient ↔ doctor messaging</div></div><div onclick="toggleSwitch(this)" style="width:38px;height:20px;background:var(--green);border-radius:10px;cursor:pointer;position:relative;"><div style="width:16px;height:16px;background:white;border-radius:50%;position:absolute;top:2px;right:2px;transition:.2s;"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VITALS (redirect section) -->
+    <div class="section" id="sec-vitals"></div>
+
+  </div><!-- /content -->
+
+  <!-- AI RIGHT PANEL (CLAUDE-POWERED) -->
+  <div class="ai-panel">
+    <div class="ai-hdr">
+      <div class="ai-hdr-title"><div class="ai-orb">🧠</div> KiranAI Assistant</div>
+      <div class="ai-sub">CLAUDE AI · ROLE-AWARE · REAL-TIME</div>
+      <div class="ai-mode-tabs">
+        <button class="mode-tab on" onclick="setAIMode('health',this)">🏥 Health</button>
+        <button class="mode-tab" onclick="setAIMode('triage',this)">🚑 Triage</button>
+        <button class="mode-tab" onclick="setAIMode('data',this)">📊 Data</button>
+      </div>
+      <div class="ai-qbtns" id="ai-qbtns"></div>
+    </div>
+    <div class="ai-msgs" id="ai-msgs">
+      <div class="msg">
+        <div class="mav bot">🧠</div>
+        <div><div class="bbl">Welcome to KiranHealth AI! I'm powered by Claude AI. I can help with health triage, patient data analysis, and emergency assessment. How can I assist you?</div><div class="mt">Just now</div></div>
+      </div>
+      <div id="typing-ind" style="margin-left:29px;display:none;">
+        <div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div>
+      </div>
+    </div>
+    <div class="ai-inp-wrap">
+      <div class="ai-inp-row">
+        <input class="ai-inp" id="ai-inp" placeholder="Ask KiranAI anything…"/>
+        <button class="ai-go" onclick="sendAI()">➤</button>
+      </div>
+    </div>
+    <div class="alerts-sec">
+      <div class="alerts-hdr">🔔 Smart Alerts <div class="alert-count" id="alert-cnt">4</div></div>
+      <div id="alerts-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PATIENT MODAL -->
+<div class="modal-overlay" id="modal-add" onclick="closeModalOutside(event,'modal-add')">
+  <div class="modal-box">
+    <div class="add-modal-header">
+      <div><div class="add-modal-title">Add <span>New Patient</span></div><div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-top:3px;">AI PROFILE AUTO-GENERATED</div></div>
+      <button class="modal-close" onclick="closeModal('modal-add')" style="position:static;flex-shrink:0;">✕</button>
+    </div>
+    <div class="add-form">
+      <div class="form-section-label">👤 Personal Information</div>
+      <div class="form-field"><label class="form-label">First Name *</label><input class="form-input" id="nf-fname" placeholder="e.g. John"/></div>
+      <div class="form-field"><label class="form-label">Last Name *</label><input class="form-input" id="nf-lname" placeholder="e.g. Smith"/></div>
+      <div class="form-field"><label class="form-label">Date of Birth *</label><input class="form-input" id="nf-dob" type="date"/></div>
+      <div class="form-field"><label class="form-label">Gender *</label><select class="form-input" id="nf-gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Non-binary</option></select></div>
+      <div class="form-field"><label class="form-label">Email</label><input class="form-input" id="nf-email" type="email" placeholder="patient@email.com"/></div>
+      <div class="form-field"><label class="form-label">Phone</label><input class="form-input" id="nf-phone" placeholder="+91 98765 43210"/></div>
+      <div class="form-section-label">🏥 Medical Information</div>
+      <div class="form-field"><label class="form-label">Primary Condition *</label><input class="form-input" id="nf-cond" placeholder="e.g. Type 2 Diabetes"/></div>
+      <div class="form-field"><label class="form-label">Blood Type</label><select class="form-input" id="nf-blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+      <div class="form-field"><label class="form-label">Weight (kg)</label><input class="form-input" id="nf-weight" type="number" placeholder="72"/></div>
+      <div class="form-field"><label class="form-label">Height (cm)</label><input class="form-input" id="nf-height" type="number" placeholder="175"/></div>
+      <div class="form-section-label">💓 Initial Vitals</div>
+      <div class="form-field"><label class="form-label">Heart Rate (BPM)</label><input class="form-input" id="nf-hr" type="number" placeholder="72"/></div>
+      <div class="form-field"><label class="form-label">Blood Pressure</label><input class="form-input" id="nf-bp" placeholder="120/80"/></div>
+    </div>
+    <div class="add-form-footer">
+      <button class="btn-action btn-ghost" onclick="closeModal('modal-add')">Cancel</button>
+      <button class="btn-action btn-primary" onclick="submitNewPatient()" style="padding:8px 22px;">✅ Register Patient</button>
+    </div>
+  </div>
+</div>
+
+<!-- PATIENT DETAIL MODAL -->
+<div class="modal-overlay" id="modal-patient" onclick="closeModalOutside(event,'modal-patient')">
+  <div class="modal-box" style="width:860px;">
+    <div class="pt-modal-header">
+      <div class="pt-modal-av" id="pt-modal-av">AM</div>
+      <div style="flex:1;"><div class="pt-modal-name" id="pt-modal-name">Patient Name</div><div class="pt-modal-meta" id="pt-modal-meta"></div></div>
+      <button class="modal-close" onclick="closeModal('modal-patient')">✕</button>
+    </div>
+    <div class="pt-modal-body">
+      <div class="pt-modal-section full"><div class="pt-sec-title">Real-Time Vital Signs</div><div class="vital-grid-mini" id="pt-vitals-grid"></div></div>
+      <div class="pt-modal-section"><div class="pt-sec-title">Personal Information</div><div id="pt-info-list"></div></div>
+      <div class="pt-modal-section"><div class="pt-sec-title">Medical Profile</div><div id="pt-medical-list"></div></div>
+      <div class="pt-modal-section"><div class="pt-sec-title">AI Risk Predictions</div><div id="pt-predictions"></div></div>
+      <div class="pt-modal-section"><div class="pt-sec-title">Doctor Notes</div><textarea id="pt-notes" placeholder="Clinical notes..." style="width:100%;height:90px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-family:var(--font);font-size:.75rem;outline:none;resize:none;line-height:1.5;"></textarea><button onclick="saveNotes()" style="margin-top:8px;padding:6px 14px;border-radius:8px;background:var(--cyan-d);border:1px solid rgba(0,212,255,.3);color:var(--cyan);font-size:.72rem;cursor:pointer;font-family:var(--font);">Save Notes</button></div>
+    </div>
+    <div class="pt-modal-actions">
+      <button class="btn-action btn-primary" onclick="showToast('Appointment Scheduled','Notification sent to patient.')">📅 Schedule Appt</button>
+      <button class="btn-action btn-warn" onclick="triggerPatientAlert()">🚨 Emergency Alert</button>
+      <button class="btn-action btn-primary" onclick="openChat()">💬 Start Chat</button>
+      <button class="btn-action btn-ghost" onclick="closeModal('modal-patient')" style="margin-left:auto;">Close</button>
+      <button class="btn-action btn-danger" onclick="confirmDeletePatient()">🗑 Remove</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOOK APPOINTMENT MODAL -->
+<div class="modal-overlay" id="modal-appt" onclick="closeModalOutside(event,'modal-appt')">
+  <div class="modal-box">
+    <div class="appt-hdr">
+      <div><div class="appt-hdr-title">Book <span>New Appointment</span></div><div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);">AI SMART SCHEDULING</div></div>
+      <button class="modal-close" onclick="closeModal('modal-appt')" style="position:static;flex-shrink:0;">✕</button>
+    </div>
+    <div class="appt-form">
+      <div class="form-section-label">👤 Patient & Doctor</div>
+      <div class="form-field"><label class="form-label">Patient *</label><select class="form-input" id="af-patient"><option value="">Select patient</option></select></div>
+      <div class="form-field"><label class="form-label">Doctor *</label><select class="form-input" id="af-doctor"><option value="">Select doctor</option><option value="Dr. Kiran|Cardiology|🩺">🩺 Dr. Kiran — Cardiology</option><option value="Dr. Kalai|Endocrinology|🔬">🔬 Dr. Kalai — Endocrinology</option><option value="Dr. Maria Reyes|Physical Therapy|🏃">🏃 Dr. Maria Reyes — PT</option><option value="Dr. Kevin Liu|Psychiatry|🧠">🧠 Dr. Kevin Liu — Psychiatry</option></select></div>
+      <div class="form-section-label">📅 Date & Time</div>
+      <div class="form-field"><label class="form-label">Date *</label><input class="form-input" id="af-date" type="date"/></div>
+      <div class="form-field"><label class="form-label">Time *</label><select class="form-input" id="af-time"><option value="">Select time</option><option>09:00 AM</option><option>09:30 AM</option><option>10:00 AM</option><option>10:30 AM</option><option>11:00 AM</option><option>02:00 PM</option><option>02:30 PM</option><option>03:00 PM</option><option>03:30 PM</option><option>04:00 PM</option></select></div>
+      <div class="form-field"><label class="form-label">Type *</label><select class="form-input" id="af-type"><option value="">Select</option><option>Telehealth</option><option>In-Person</option><option>Lab Work</option><option>Follow-Up</option><option>Emergency</option></select></div>
+      <div class="form-field"><label class="form-label">Priority</label><select class="form-input" id="af-priority"><option value="routine">🟢 Routine</option><option value="urgent">🟡 Urgent</option><option value="emergency">🔴 Emergency</option></select></div>
+      <div class="form-field full"><label class="form-label">Reason for Visit *</label><input class="form-input" id="af-reason" placeholder="e.g. Quarterly cardiac checkup"/></div>
+    </div>
+    <div class="add-form-footer">
+      <button class="btn-action btn-ghost" onclick="closeModal('modal-appt')">Cancel</button>
+      <button class="btn-action btn-primary" onclick="submitAppt()" style="padding:8px 24px;">📅 Confirm Appointment</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><div class="toast-title" id="toast-title">Success</div><div class="toast-body" id="toast-body">Action completed.</div></div>
+
+<script>
+// ═══════════════════════════════════════
+// GLOBAL STATE
+// ═══════════════════════════════════════
+let currentRole = 'admin';
+let currentUser = { name:'Dr. Kiran', role:'ADMINISTRATOR', initials:'KA' };
+let currentSection = 'dashboard';
+let aiMode = 'health';
+let chatMode = 'ai';
+let activePatientId = null;
+let apptFilterState = 'all';
+let apptSearchVal = '';
+const hrArr = [68,70,72,69,75,78,74,71,73,76,74,72,70,68,72,74,76,73,71,72,74,73,72,72];
+
+// ═══════════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════════
+function gShowStep(id){document.querySelectorAll('.g-step').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function gSetRole(r,el){currentRole=r;document.querySelectorAll('.g-role').forEach(x=>x.classList.remove('active'));el.classList.add('active');}
+function gFillDemo(r){gSetRole(r,document.getElementById('gr-'+r));document.getElementById('g-email').value=r==='admin'?'admin@kiranhealth.ai':'patient@kiranhealth.ai';}
+function gToPassword(){const v=document.getElementById('g-email').value.trim();const f=document.getElementById('gfe');if(!v||!/\S+@\S+/.test(v)){f.classList.add('err');return;}f.classList.remove('err');document.getElementById('g-email-chip').textContent=v;document.getElementById('g-av-chip').textContent=v[0].toUpperCase();gShowStep('gs2');setTimeout(()=>document.getElementById('g-pwd').focus(),60);}
+function gTogglePwd(){const el=document.getElementById('g-pwd');const btn=el.nextElementSibling.nextElementSibling;el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'Show':'Hide';}
+function gSignIn(){
+  const pwd=document.getElementById('g-pwd').value;
+  const email=document.getElementById('g-email').value.trim();
+  const f=document.getElementById('gfpwd');
+  const btn=document.getElementById('g-signin-btn');
+  if(!pwd){f.classList.add('err');return;}
+  f.classList.remove('err');
+  btn.innerHTML='<span class="g-spinner"></span>Signing in...';btn.classList.add('loading');
+  setTimeout(()=>{
+    btn.classList.remove('loading');btn.textContent='Sign In';
+    if(currentRole==='admin'&&email==='admin@kiranhealth.ai'&&pwd==='admin123'){currentUser={name:'Dr. Kiran',role:'ADMINISTRATOR',initials:'KA'};gSetSuccess('Welcome, Dr. Kiran!','Signed in as Administrator','KA','Dr. Kiran',email);}
+    else if(currentRole==='patient'&&email==='patient@kiranhealth.ai'&&pwd==='patient123'){currentUser={name:'Kalai Patient',role:'PATIENT',initials:'KP'};gSetSuccess('Welcome, Kalai!','Signed in as Patient','KP','Kalai Patient',email);}
+    else{f.classList.add('err');}
+  },900);
+}
+function gSetSuccess(t,s,av,name,email){document.getElementById('g-done-title').textContent=t;document.getElementById('g-done-sub').textContent=s;document.getElementById('g-done-av').textContent=av;document.getElementById('g-done-name').textContent=name;document.getElementById('g-done-email').textContent=email;gShowStep('g-done');}
+function gDoneContinue(){document.getElementById('login-screen').style.display='none';document.getElementById('app').classList.add('visible');initApp();}
+function doLogout(){document.getElementById('login-screen').style.display='flex';document.getElementById('app').classList.remove('visible');gShowStep('gs1');document.getElementById('g-email').value='';document.getElementById('g-pwd').value='';}
+
+// ═══════ INIT ═══════
+function initApp(){
+  document.getElementById('user-av').textContent=currentUser.initials;
+  document.getElementById('user-nm').textContent=currentUser.name;
+  document.getElementById('user-rl').textContent=currentUser.role;
+  buildSidebar();buildBigStats();buildPatientsPanel();buildAlerts();buildAIButtons();buildPatientTable();drawHR();startLiveHR();tick();setInterval(tick,1000);
+  renderAppts(getFilteredAppts());
+  // Initial AI greeting
+  setTimeout(()=>{appendMsg(currentRole==='admin'?'👋 Good day, Dr. Kiran! 3 patients need attention today. Sarah Chen has a critical BP spike — 180/110 mmHg. Emergency alerts are active. Shall I run a full triage summary?':'👋 Good morning, Kalai! Your vitals look stable — Heart rate 72 BPM, SpO₂ 98.6%. You have an appointment with Dr. Kiran at 2:00 PM today. How are you feeling?',false);},800);
+  // Add initial chat messages
+  addChatMsg('KiranAI','🧠','bot','Welcome to the real-time health channel. I\'m connected and monitoring all patient vitals. Type your symptoms or ask any health question.',false);
+}
+
+// ═══════ CLOCK ═══════
+function tick(){const now=new Date();const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];document.getElementById('clock-t').textContent=now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.getElementById('clock-d').textContent=`${d[now.getDay()]}, ${m[now.getMonth()]} ${now.getDate()}`;}
+
+// ═══════ SIDEBAR ═══════
+function buildSidebar(){
+  const sb=document.getElementById('sidebar');
+  const badge=`<span class="role-dot"></span><span class="role-name">${currentRole==='admin'?'ADMIN PORTAL':'PATIENT PORTAL'}</span>`;
+  const menu=currentRole==='admin'?`
+    <div class="sb-section">Overview</div>
+    <div class="sb-item active" onclick="navTo('dashboard',this)"><span class="sb-icon">📊</span>Dashboard</div>
+    <div class="sb-item" onclick="navTo('patients',this)"><span class="sb-icon">👥</span>Patients <span class="sb-badge">48</span></div>
+    <div class="sb-item" onclick="navTo('ai',this)"><span class="sb-icon">🤖</span>AI Insights</div>
+    <div class="sb-section">Live Features</div>
+    <div class="sb-item" onclick="navTo('chat',this)"><span class="sb-icon">💬</span>Live Chat</div>
+    <div class="sb-item" onclick="navTo('emergency',this)"><span class="sb-icon">🚨</span>Emergency Alerts</div>
+    <div class="sb-section">Medical</div>
+    <div class="sb-item" onclick="navTo('reports',this)"><span class="sb-icon">📋</span>Reports</div>
+    <div class="sb-item" onclick="navTo('meds',this)"><span class="sb-icon">💊</span>Medications</div>
+    <div class="sb-item" onclick="navTo('appointments',this)"><span class="sb-icon">📅</span>Appointments</div>
+    <div class="sb-section">System</div>
+    <div class="sb-item" onclick="navTo('stack',this)"><span class="sb-icon">⚙️</span>Tech Stack</div>
+    <div class="sb-item" onclick="navTo('settings',this)"><span class="sb-icon">🔧</span>Settings</div>
+  `:`
+    <div class="sb-section">My Health</div>
+    <div class="sb-item active" onclick="navTo('dashboard',this)"><span class="sb-icon">📊</span>My Overview</div>
+    <div class="sb-item" onclick="navTo('chat',this)"><span class="sb-icon">💬</span>Chat with Doctor</div>
+    <div class="sb-section">Medical</div>
+    <div class="sb-item" onclick="navTo('reports',this)"><span class="sb-icon">📋</span>My Reports</div>
+    <div class="sb-item" onclick="navTo('meds',this)"><span class="sb-icon">💊</span>Medications</div>
+    <div class="sb-item" onclick="navTo('appointments',this)"><span class="sb-icon">📅</span>Appointments</div>
+    <div class="sb-section">Profile</div>
+    <div class="sb-item" onclick="navTo('settings',this)"><span class="sb-icon">🔧</span>Settings</div>
+  `;
+  sb.innerHTML=`<div class="sidebar-role-badge">${badge}</div>${menu}`;
+}
+
+function navTo(section,el){
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  if(el)el.classList.add('active');
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const sec=document.getElementById('sec-'+section);
+  if(sec)sec.classList.add('active');
+  currentSection=section;
+  if(section==='appointments')renderAppts(getFilteredAppts());
+  const titles={dashboard:'Health <span style="color:var(--cyan)">Overview</span>',patients:'Patient <span style="color:var(--cyan)">Management</span>',chat:'Real-Time <span style="color:var(--cyan)">Chat</span>',emergency:'Emergency <span style="color:var(--rose)">Alerts</span>',ai:'AI <span style="color:var(--cyan)">Intelligence</span>',reports:'Medical <span style="color:var(--cyan)">Reports</span>',meds:'Medication <span style="color:var(--cyan)">Tracker</span>',appointments:'Appointment <span style="color:var(--cyan)">Scheduler</span>',stack:'System <span style="color:var(--cyan)">Architecture</span>',settings:'System <span style="color:var(--cyan)">Settings</span>'};
+  document.getElementById('page-title').innerHTML=titles[section]||section;
+}
+function railNav(btn,section){document.querySelectorAll('.rail-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');navTo(section,null);}
+function switchTab(el){el.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));el.classList.add('on');}
+
+// ═══════ BIG STATS ═══════
+function buildBigStats(){
+  const row=document.getElementById('big-stats-row');
+  const stats=currentRole==='admin'?[
+    {c:'c',ic:'👥',val:'48',lbl:'Total Patients',badge:'badge-ok',btxt:'+3 today',fill:80},
+    {c:'g',ic:'✅',val:'12',lbl:'Active Today',badge:'badge-up',btxt:'↑ 4 from yesterday',fill:25},
+    {c:'r',ic:'🚨',val:'3',lbl:'Critical Alerts',badge:'badge-dn',btxt:'Needs attention',fill:6},
+    {c:'a',ic:'📅',val:'7',lbl:'Appointments',badge:'badge-ok',btxt:'Today',fill:60},
+    {c:'v',ic:'🤖',val:'92%',lbl:'AI Accuracy',badge:'badge-up',btxt:'↑ Best model',fill:92},
+  ]:[
+    {c:'r',ic:'💓',val:'72',lbl:'Heart Rate BPM',badge:'badge-ok',btxt:'● OPTIMAL',fill:60},
+    {c:'g',ic:'🌬️',val:'98.6%',lbl:'Blood Oxygen',badge:'badge-up',btxt:'↑ OPTIMAL',fill:98},
+    {c:'c',ic:'🩸',val:'120/80',lbl:'Blood Pressure',badge:'badge-ok',btxt:'● NORMAL',fill:75},
+    {c:'a',ic:'⚖️',val:'22.4',lbl:'BMI Index',badge:'badge-ok',btxt:'HEALTHY',fill:70},
+    {c:'v',ic:'🧠',val:'84/100',lbl:'AI Health Score',badge:'badge-up',btxt:'↑ +3 pts',fill:84},
+  ];
+  row.innerHTML=stats.map((s,i)=>`<div class="stat-card ${s.c}" style="animation-delay:${i*.07}s"><div class="stat-top"><div class="stat-ic">${s.ic}</div><div class="stat-badge ${s.badge}">${s.btxt}</div></div><div class="stat-val">${s.val}</div><div class="stat-lbl">${s.lbl}</div><div class="stat-bar"><div class="stat-fill" style="width:${s.fill}%"></div></div></div>`).join('');
+}
+
+// ═══════ PATIENTS PANEL ═══════
+function buildPatientsPanel(){
+  const p=document.getElementById('panel-patients-metrics');
+  if(currentRole==='admin'){
+    p.innerHTML=`<div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--rose);box-shadow:0 0 8px var(--rose);"></div> Critical Patients</div><span style="font-family:var(--mono);font-size:.6rem;color:var(--rose);">3 ALERTS</span></div><div class="pb">${[
+      {name:'Sarah Chen',id:'NX-1203',age:52,bg:'linear-gradient(135deg,#ff5370,#ff8f70)',hr:'94',status:'critical',st:'Critical',cond:'Hypertension'},
+      {name:'John Patel',id:'NX-0847',age:45,bg:'linear-gradient(135deg,#ffab40,#ffd070)',hr:'88',status:'watch',st:'Watch',cond:'Cardiac Risk'},
+      {name:'Maria Santos',id:'NX-2156',age:38,bg:'linear-gradient(135deg,#00e676,#00b8a9)',hr:'71',status:'stable',st:'Stable',cond:'Obesity'},
+    ].map(pt=>`<div class="patient-card ${pt.status}" onclick="openPatient('${pt.id}')"><div class="pt-av" style="background:${pt.bg};color:#04080f;">${pt.name.split(' ').map(w=>w[0]).join('')}</div><div class="pt-info"><div class="pt-name">${pt.name}</div><div class="pt-meta">#${pt.id} · Age ${pt.age} · ${pt.cond}</div></div><div class="pt-vitals"><div class="pt-hr" style="color:${pt.status==='critical'?'var(--rose)':pt.status==='watch'?'var(--amber)':'var(--green)'}">${pt.hr} BPM</div><div class="pt-status">${pt.st}</div></div></div>`).join('')}</div>`;
+  } else {
+    p.innerHTML=`<div class="ph"><div class="pt"><div class="pt-dot" style="background:var(--violet);box-shadow:0 0 8px var(--violet);"></div> My Health Metrics</div></div><div class="pb">${[
+      {ic:'🧪',nm:'Blood Glucose',sub:'LAST CHECK · 2H AGO',val:'94 mg/dL',vc:'var(--green)',dot:'var(--green)'},
+      {ic:'⚖️',nm:'BMI Index',sub:'UPDATED · TODAY',val:'22.4',vc:'var(--cyan)',dot:'var(--cyan)'},
+      {ic:'💧',nm:'Hydration',sub:'1.8L / 2.5L TARGET',val:'72%',vc:'var(--amber)',dot:'var(--amber)'},
+      {ic:'😴',nm:'Sleep Quality',sub:'7H 23MIN · LAST NIGHT',val:'Good',vc:'var(--violet)',dot:'var(--violet)'},
+    ].map(m=>`<div class="m-row"><div class="m-ic">${m.ic}</div><div class="m-inf"><div class="m-nm">${m.nm}</div><div class="m-sub">${m.sub}</div></div><div class="m-val" style="color:${m.vc}">${m.val}</div><div class="m-dot" style="background:${m.dot};box-shadow:0 0 5px ${m.dot};"></div></div>`).join('')}</div>`;
+  }
+}
+
+// ═══════ PATIENT TABLE ═══════
+const allPatients=[
+  {name:'Alex Morgan',id:'NX-2847',age:36,cond:'Diabetes Type 2',hr:72,bmi:22.4,risk:'Low',status:'Stable'},
+  {name:'Sarah Chen',id:'NX-1203',age:52,cond:'Hypertension',hr:94,bmi:28.1,risk:'High',status:'Critical'},
+  {name:'John Patel',id:'NX-0847',age:45,cond:'Cardiac Risk',hr:88,bmi:26.3,risk:'Medium',status:'Watch'},
+  {name:'Maria Santos',id:'NX-2156',age:38,cond:'Obesity',hr:71,bmi:31.5,risk:'Medium',status:'Watch'},
+  {name:'James Liu',id:'NX-3341',age:61,cond:'Sleep Apnea',hr:76,bmi:24.8,risk:'Low',status:'Stable'},
+  {name:'Emma Wilson',id:'NX-4102',age:29,cond:'Anemia',hr:68,bmi:21.2,risk:'Low',status:'Stable'},
+];
+function buildPatientTable(){renderPatients(allPatients);}
+function renderPatients(data){
+  const tbody=document.getElementById('patient-tbody');if(!tbody)return;
+  const rb=r=>r==='High'?'td-rose':r==='Medium'?'td-amber':'td-green';
+  const sb=s=>s==='Critical'?'td-rose':s==='Watch'?'td-amber':'td-green';
+  tbody.innerHTML=data.map(p=>`<tr onclick="openPatient('${p.id}')" style="cursor:pointer;"><td><b>${p.name}</b></td><td style="font-family:var(--mono);color:var(--cyan)">#${p.id}</td><td>${p.age}</td><td>${p.cond}</td><td style="font-family:var(--mono)">${p.hr} BPM</td><td style="font-family:var(--mono)">${p.bmi}</td><td><span class="td-badge ${rb(p.risk)}">${p.risk}</span></td><td><span class="td-badge ${sb(p.status)}">${p.status}</span></td><td><button onclick="openPatient('${p.id}')" style="padding:3px 9px;border-radius:6px;background:var(--cyan-d);border:1px solid rgba(0,212,255,.25);color:var(--cyan);font-size:.62rem;cursor:pointer;">👁 View</button></td></tr>`).join('');
+}
+function filterPatients(q){renderPatients(allPatients.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())||p.cond.toLowerCase().includes(q.toLowerCase())));}
+
+// ═══════ ALERTS ═══════
+function buildAlerts(){
+  const al=currentRole==='admin'?[
+    {cls:'crit',ic:'🚨',ttl:'Sarah Chen — BP Spike',body:'180/110 mmHg · IMMEDIATE REVIEW'},
+    {cls:'warn',ic:'⚠️',ttl:'John Patel — Cardiac Risk',body:'HIGH RISK · REFER TO CARDIOLOGIST'},
+    {cls:'info',ic:'📅',ttl:'7 Appointments Today',body:'NEXT: DR. KIRAN · 2:00 PM'},
+    {cls:'ok',ic:'✅',ttl:'AI Models Running',body:'ACCURACY: 92.3% · ALL ACTIVE'},
+  ]:[
+    {cls:'ok',ic:'✅',ttl:'All Vitals Normal',body:'MONITORING · NO ANOMALIES'},
+    {cls:'warn',ic:'💧',ttl:'Hydration Reminder',body:'700ML BELOW DAILY GOAL'},
+    {cls:'info',ic:'📅',ttl:'Appointment in 3H',body:'DR. KIRAN · TELEHEALTH · 2:00 PM'},
+    {cls:'ok',ic:'🏆',ttl:'Weekly Goal Achieved!',body:'5/5 CARDIO SESSIONS COMPLETE'},
+  ];
+  document.getElementById('alerts-list').innerHTML=al.map(a=>`<div class="alert-row ${a.cls}"><div class="alert-ic">${a.ic}</div><div><div class="alert-ttl">${a.ttl}</div><div class="alert-body">${a.body}</div></div></div>`).join('');
+}
+
+// ═══════ AI BUTTONS ═══════
+function buildAIButtons(){
+  const btns=currentRole==='admin'?['Patient summary','High risk alerts','AI triage','Emergency protocol']:['My vitals','Symptom check','Medication help','Talk to doctor'];
+  document.getElementById('ai-qbtns').innerHTML=btns.map(b=>`<button class="qbtn" onclick="quickAsk('${b}')">${b}</button>`).join('');
+}
+function setAIMode(mode,el){aiMode=mode;document.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('on'));if(el)el.classList.add('on');}
+
+// ═══════ CLAUDE AI CHAT (Real API) ═══════
+let rIdx=0;
+const fallbackResponses={
+  health:["Your cardiovascular health looks stable. Heart rate 72 BPM is within the optimal range of 60–100 BPM. Keep monitoring blood pressure daily.","Based on your HbA1c of 5.4%, your diabetes is well-controlled. Continue Metformin as prescribed and maintain the low-carb diet.","Your BMI of 22.4 is in the healthy range. The AI health score of 84/100 reflects excellent overall wellness."],
+  triage:["🚨 TRIAGE ASSESSMENT: Chest pain + shortness of breath = HIGH PRIORITY. Recommend immediate ECG, troponin test, and oxygen saturation monitoring. Notify attending physician NOW.","⚠️ BP 180/110 indicates hypertensive crisis. Administer antihypertensive medication immediately. Position patient semi-reclined. Monitor every 15 minutes. Prepare for IV intervention if unresponsive.","🟡 Dizziness may indicate orthostatic hypotension or inner ear issue. Check BP in lying/standing positions. Hydration status critical. Rule out cardiac arrhythmia."],
+  data:["📊 Weekly analytics: Avg heart rate 71 BPM (↓2 from last week). Sleep efficiency 89%. Medication adherence 78%. Recommend improving adherence to reach 90%+ target.","🤖 AI model performance: Random Forest 92.3%, KNN 85.2%, Logistic Regression 88.1%. Current training dataset: 4,842 patient records. Next retraining scheduled: 7 days.","📈 Patient risk distribution: 25% Low risk, 45% Moderate, 30% High/Critical. Hypertension cases increased 8% this week. Recommend proactive screening campaign."]
+};
+
+function quickAsk(q){document.getElementById('ai-inp').value=q;sendAI();}
+
+async function sendAI(){
+  const inp=document.getElementById('ai-inp');
+  const txt=inp.value.trim();if(!txt)return;
+  appendMsg(txt,true);inp.value='';
+  document.getElementById('typing-ind').style.display='block';
+  scrollMsgs();
+  
+  const systemPrompt=`You are KiranAI, an advanced medical health assistant integrated into the Kiran Health Management System. You assist ${currentRole==='admin'?'Dr. Kiran (Hospital Administrator)':'Kalai (Patient)'}. 
+
+Current mode: ${aiMode} 
+Context: ${currentRole==='admin'?'Hospital dashboard with 48 patients. 3 critical alerts active. Sarah Chen has hypertensive crisis (180/110 mmHg).':'Patient health monitoring. Vitals: HR 72 BPM, BP 120/80, SpO2 98.6%, BMI 22.4. Medications: Metformin 500mg, Lisinopril 10mg.'}
+
+Respond concisely (2-4 sentences max). Be medically accurate. If emergency, prefix with 🚨. Use simple language for patients, clinical terminology for admin.`;
+
+  try {
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:systemPrompt,messages:[{role:'user',content:txt}]})});
+    const data=await res.json();
+    document.getElementById('typing-ind').style.display='none';
+    const reply=data.content?.[0]?.text||fallbackResponses[aiMode][rIdx++%3];
+    appendMsg(reply,false);
+  } catch(e){
+    document.getElementById('typing-ind').style.display='none';
+    appendMsg(fallbackResponses[aiMode][rIdx++%fallbackResponses[aiMode].length],false);
+  }
+}
+
+function appendMsg(text,isUser){
+  const c=document.getElementById('ai-msgs');
+  const ti=document.getElementById('typing-ind');
+  const t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  const d=document.createElement('div');
+  d.className='msg'+(isUser?' user':'');
+  d.innerHTML=isUser?`<div class="mav usr">${currentUser.initials}</div><div><div class="bbl">${text}</div><div class="mt">${t}</div></div>`:`<div class="mav bot">🧠</div><div><div class="bbl">${text}</div><div class="mt">${t} · KiranAI</div></div>`;
+  c.insertBefore(d,ti);scrollMsgs();
+}
+function scrollMsgs(){const c=document.getElementById('ai-msgs');c.scrollTop=c.scrollHeight;}
+
+// ═══════ LIVE CHAT SYSTEM ═══════
+let chatHistory=[];
+function setChatMode(mode,el){chatMode=mode;document.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('on'));if(el)el.classList.add('on');const ph={ai:'Ask your health question…',doctor:'Message your doctor…',emergency:'Describe your emergency…'};document.getElementById('chat-inp').placeholder=ph[mode];}
+
+function sendQuick(msg){document.getElementById('chat-inp').value=msg;sendChat();}
+
+async function sendChat(){
+  const inp=document.getElementById('chat-inp');
+  const txt=inp.value.trim();if(!txt)return;
+  addChatMsg(currentUser.name,currentUser.initials,'usr',txt,true);
+  inp.value='';chatHistory.push({role:'user',content:txt});
+  const chatTyping=document.createElement('div');
+  chatTyping.id='chat-typing';chatTyping.style.cssText='display:flex;gap:7px;margin:4px 0;';
+  const senderName=chatMode==='doctor'?'Dr. Kiran':chatMode==='emergency'?'Emergency AI':'KiranAI';
+  chatTyping.innerHTML=`<div class="mav ${chatMode==='doctor'?'doc':chatMode==='emergency'?'sys':'bot'}">${chatMode==='doctor'?'🩺':chatMode==='emergency'?'🚨':'🧠'}</div><div><div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div><div class="mt">${senderName} is typing...</div></div>`;
+  document.getElementById('chat-msgs').appendChild(chatTyping);
+  document.getElementById('chat-msgs').scrollTop=999999;
+  
+  const systemByMode={
+    ai:`You are KiranAI, a medical AI assistant in a real-time health chat. Patient: ${currentUser.name}. Their vitals: HR 72 BPM, BP 120/80, SpO2 98.6%. Respond as a friendly but accurate health assistant. Keep responses brief (2-3 sentences). If emergency symptoms mentioned, immediately advise calling emergency services.`,
+    doctor:`You are Dr. Kiran, a caring cardiologist responding to patient ${currentUser.name} via secure telehealth chat. Be warm, professional, and reassuring. Give practical clinical advice. Keep responses brief.`,
+    emergency:`You are an Emergency Triage AI. The patient ${currentUser.name} may be in distress. Respond with IMMEDIATE, clear instructions. Use numbered steps. Start with "🚨 EMERGENCY RESPONSE:" if critical. Always end with "Call 108 immediately if symptoms worsen."`
+  };
+  try {
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:systemByMode[chatMode],messages:chatHistory.slice(-6)})});
+    const data=await res.json();
+    const reply=data.content?.[0]?.text||'I\'m here to help. Please describe your symptoms or question in more detail.';
+    chatHistory.push({role:'assistant',content:reply});
+    document.getElementById('chat-typing')?.remove();
+    const isEmg=chatMode==='emergency'||reply.includes('🚨')||reply.includes('EMERGENCY');
+    addChatMsg(senderName,chatMode==='doctor'?'🩺':chatMode==='emergency'?'🚨':'🧠',chatMode==='doctor'?'doc':chatMode==='emergency'?'sys':'bot',reply,false,isEmg);
+    if(isEmg){showToast('🚨 Emergency Response','Emergency protocol activated. Check chat for instructions.','error');}
+  } catch(e){
+    document.getElementById('chat-typing')?.remove();
+    addChatMsg(senderName,'🧠','bot','I\'m here to help. Please describe your symptoms and I\'ll provide guidance right away.',false);
+  }
+}
+
+function addChatMsg(sender,av,type,text,isUser,isEmg=false){
+  const c=document.getElementById('chat-msgs');
+  const t=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  const d=document.createElement('div');
+  d.style.cssText=`display:flex;gap:8px;margin:4px 0;${isUser?'flex-direction:row-reverse;':''}`;
+  const bblClass=isEmg?'bbl emergency':type==='doc'?'bbl doctor-msg':type==='sys'?'bbl system-msg':'bbl';
+  d.innerHTML=isUser
+    ?`<div class="mav ${type}">${av}</div><div><div class="${bblClass}" style="max-width:260px;">${text}</div><div class="mt" style="text-align:right;">${t} · ${sender}</div></div>`
+    :`<div class="mav ${type}">${av}</div><div><div class="${bblClass}" style="max-width:260px;">${text}</div><div class="mt">${t} · ${sender}</div></div>`;
+  c.appendChild(d);c.scrollTop=999999;
+}
+
+function simulateDoctorMsg(){addChatMsg('Dr. Kiran','🩺','doc','Good afternoon! I\'ve reviewed your latest vitals. Everything looks stable. Your blood pressure has been consistently good this week. Keep taking Lisinopril as prescribed. See you at 2 PM today!',false,false);showToast('📨 New message from Dr. Kiran','Live doctor message received via Socket.IO');}
+function simulateEmergency(){addChatMsg('Emergency AI','🚨','sys','🚨 VITALS ALERT: Elevated heart rate detected — 128 BPM. This may indicate cardiac stress, anxiety, or arrhythmia. IMMEDIATE ACTIONS: 1) Sit down and rest. 2) Take slow deep breaths. 3) Check blood pressure. 4) If chest pain: call 108 NOW.',false,true);showToast('🚨 Emergency Alert','Critical vitals detected. Emergency protocol active.','error');}
+function openChat(){closeModal('modal-patient');railNav(document.querySelectorAll('.rail-btn')[3],'chat');}
+
+// ═══════ EMERGENCY SYSTEM ═══════
+function triggerEmergency(){
+  const ptVal=document.getElementById('emg-pt-sel').value;
+  const [ptName,ptId]=ptVal.split('|');
+  const alertType=document.getElementById('emg-type').value;
+  const reading=document.getElementById('emg-reading').value||'Critical reading recorded';
+  const emgBanner=document.getElementById('active-emergency');
+  document.getElementById('emg-patient-info').textContent=`Patient: ${ptName} (#${ptId}) · ${reading}`;
+  document.getElementById('emg-detail').textContent=`${alertType} detected. Automated alerts dispatched via selected channels.`;
+  emgBanner.style.display='block';
+  // Add to alert history
+  const tbody=document.getElementById('alert-history-body');
+  const row=document.createElement('tr');
+  const now=new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+  row.innerHTML=`<td style="font-family:var(--mono);font-size:.65rem;color:var(--muted)">Today ${now}</td><td>${ptName}</td><td>${alertType.substring(0,20)}</td><td style="font-family:var(--mono);color:var(--rose)">${reading||'Elevated'}</td><td>Email · SMS</td><td><span class="td-badge td-rose">Active</span></td>`;
+  tbody.insertBefore(row,tbody.firstChild);
+  showToast('🚨 Emergency Alert Triggered!',`Alerts dispatched for ${ptName}. All channels notified.`,'error');
+  // Pre-fill email
+  document.getElementById('em-body').value=`URGENT HEALTH ALERT from Kiran Health AI System\n\nPatient: ${ptName} (${ptId})\nAlert: ${alertType}\nReading: ${reading}\nTime: ${new Date().toLocaleString()}\n\nAI Assessment: IMMEDIATE MEDICAL ATTENTION REQUIRED\n\nContact patient immediately and dispatch emergency services if needed.\n\n— Kiran Health AI System`;
+}
+function sendEmergencyEmail(){showToast('📧 Emergency Email Sent!','Alert dispatched to doctor@kiranhealth.ai and emergency@hospital.in via SendGrid','error');}
+function sendSMS(){showToast('📱 SMS Alert Sent!','Emergency SMS dispatched via Twilio to all emergency contacts','warn');}
+function sendWhatsApp(){showToast('💬 WhatsApp Alert Sent!','Emergency WhatsApp message sent via Business API','warn');}
+function callAmbulance(){showToast('🚑 Ambulance Dispatched!','Emergency services notified at patient location. ETA: 8 minutes','error');}
+function resolveEmergency(){document.getElementById('active-emergency').style.display='none';showToast('✓ Emergency Resolved','Alert marked as resolved and logged in patient record.');}
+function sendEmailAlert(){const to=document.getElementById('em-to').value;const subj=document.getElementById('em-subj').value;showToast('📧 Email Alert Sent!',`To: ${to} · Subject: ${subj.substring(0,40)}...`);}
+function previewEmail(){alert('Email Preview:\n\nTo: '+document.getElementById('em-to').value+'\nSubject: '+document.getElementById('em-subj').value+'\n\n'+document.getElementById('em-body').value);}
+function triggerPatientAlert(){closeModal('modal-patient');navTo('emergency',null);setTimeout(()=>{document.getElementById('emg-pt-sel').value=document.getElementById('emg-pt-sel').options[0].value;triggerEmergency();},300);}
+
+// ═══════ TECH STACK ═══════
+function showStackDetail(layer){
+  const details={
+    frontend:'React 18 + Vite + Tailwind CSS. Socket.IO client for real-time updates. Mobile-responsive PWA. Deployed on Vercel/Netlify.',
+    api:'FastAPI (Python) RESTful endpoints. JWT + OAuth2 authentication. CORS configured. Rate limiting active. Auto-generated OpenAPI docs.',
+    ai:'Claude claude-sonnet-4-20250514 for triage & chat. Scikit-learn Random Forest (92.3% accuracy) for disease prediction. Pandas for data processing.',
+    db:'PostgreSQL 15 as primary database. SQLAlchemy ORM. Redis for session caching & pub/sub. Daily automated backups to S3.',
+    realtime:'Socket.IO 4.x for bidirectional messaging. WebRTC for future video consultations. Redis Pub/Sub for horizontal scaling.',
+    alerts:'SendGrid for email alerts. Twilio for SMS/WhatsApp. Firebase Cloud Messaging for push notifications. Webhook support.',
+    iot:'MQTT broker for IoT device communication. Raspberry Pi gateway. Smart BP monitors (Omron API). Pulse oximeter integration.'
+  };
+  showToast('Tech Stack: '+layer.toUpperCase(),details[layer]||'Integration details loaded.');
+}
+
+// ═══════ HEART RATE CHART ═══════
+function drawHR(){
+  const W=520,H=120,pad=20,lo=50,hi=100;
+  const pts=hrArr.map((v,i)=>[pad+(i/(hrArr.length-1))*(W-2*pad),H-pad-((v-lo)/(hi-lo))*(H-2*pad)]);
+  let d=`M${pts[0][0]} ${pts[0][1]}`;
+  for(let i=1;i<pts.length;i++){const[px,py]=pts[i-1],[cx,cy]=pts[i],mx=(px+cx)/2;d+=` C${mx} ${py},${mx} ${cy},${cx} ${cy}`;}
+  document.getElementById('hr-line').setAttribute('d',d);
+  document.getElementById('hr-fill').setAttribute('d',d+` L${pts[pts.length-1][0]} ${H} L${pts[0][0]} ${H} Z`);
+  const[lx,ly]=pts[pts.length-1];
+  ['hr-dot','hr-ring'].forEach(id=>{const el=document.getElementById(id);if(el){el.setAttribute('cx',lx);el.setAttribute('cy',ly);}});
+}
+function startLiveHR(){
+  let bhr=72;
+  setInterval(()=>{
+    bhr=Math.max(60,Math.min(92,bhr+(Math.random()*6-3|0)));
+    const el=document.getElementById('hr-now');if(el)el.textContent=bhr;
+    const ce=document.getElementById('chat-hr');if(ce)ce.textContent=bhr+' BPM';
+    hrArr.shift();hrArr.push(bhr);drawHR();
+  },2000);
+}
+
+// ═══════ PATIENT PROFILES ═══════
+const patientProfiles={
+  'NX-2847':{name:'Alex Morgan',age:36,gender:'Male',dob:'Apr 15, 1989',phone:'+91 98765 43210',email:'alex@email.com',blood:'A+',weight:'78 kg',height:'180 cm',bmi:'22.4',condition:'Type 2 Diabetes',doctor:'Dr. Kiran',allergies:'None',meds:'Metformin 500mg · Lisinopril 10mg',hr:'72 BPM',bp:'120/80',spo2:'98.6%',temp:'98.2°F',glucose:'94 mg/dL',status:'stable',risk:'Low',bg:'linear-gradient(135deg,#00d4ff,#7c83ff)',preds:[{name:'Type 2 Diabetes',pct:8,c:'var(--green)'},{name:'Hypertension',pct:34,c:'var(--amber)'},{name:'Cardiac Risk',pct:12,c:'var(--green)'},{name:'Cholesterol',pct:28,c:'var(--amber)'}],notes:'Patient responding well to Metformin. Next HbA1c in 3 months.'},
+  'NX-1203':{name:'Sarah Chen',age:52,gender:'Female',dob:'Jun 3, 1972',phone:'+91 87654 32109',email:'sarah@email.com',blood:'B+',weight:'71 kg',height:'163 cm',bmi:'26.7',condition:'Hypertension',doctor:'Dr. Kiran',allergies:'Aspirin',meds:'Amlodipine 5mg · Atenolol 50mg',hr:'94 BPM',bp:'180/110',spo2:'97.2%',temp:'98.8°F',glucose:'108 mg/dL',status:'critical',risk:'High',bg:'linear-gradient(135deg,#ff5370,#ff8f70)',preds:[{name:'Hypertension Crisis',pct:82,c:'var(--rose)'},{name:'Cardiac Risk',pct:54,c:'var(--rose)'},{name:'Stroke Risk',pct:41,c:'var(--amber)'},{name:'Diabetes',pct:22,c:'var(--amber)'}],notes:'URGENT: BP spike 180/110. Refer to cardiology immediately.'},
+  'NX-0847':{name:'John Patel',age:45,gender:'Male',dob:'Sep 18, 1979',phone:'+91 76543 21098',email:'john@email.com',blood:'O+',weight:'88 kg',height:'175 cm',bmi:'28.7',condition:'Cardiac Risk',doctor:'Dr. Kiran',allergies:'Penicillin',meds:'Atorvastatin 40mg · Aspirin 81mg',hr:'88 BPM',bp:'138/88',spo2:'97.8%',temp:'98.4°F',glucose:'118 mg/dL',status:'watch',risk:'Medium',bg:'linear-gradient(135deg,#ffab40,#ffd070)',preds:[{name:'Cardiac Event',pct:38,c:'var(--amber)'},{name:'Hypertension',pct:45,c:'var(--amber)'},{name:'Cholesterol',pct:52,c:'var(--rose)'}],notes:'Family history of cardiac disease. ECG showed mild irregularity.'},
+  'NX-2156':{name:'Maria Santos',age:38,gender:'Female',dob:'Feb 22, 1986',phone:'+91 65432 10987',email:'maria@email.com',blood:'AB+',weight:'92 kg',height:'165 cm',bmi:'33.8',condition:'Obesity',doctor:'Dr. Kiran',allergies:'Latex',meds:'Orlistat 120mg · Metformin 1000mg',hr:'71 BPM',bp:'128/84',spo2:'98.1%',temp:'98.0°F',glucose:'102 mg/dL',status:'watch',risk:'Medium',bg:'linear-gradient(135deg,#00e676,#00b8a9)',preds:[{name:'Obesity Complications',pct:45,c:'var(--amber)'},{name:'Type 2 Diabetes',pct:38,c:'var(--amber)'}],notes:'BMI improved from 35.1 to 33.8 in 8 weeks. Excellent progress.'},
+  'NX-3341':{name:'James Liu',age:61,gender:'Male',dob:'Nov 7, 1963',phone:'+91 54321 09876',email:'james@email.com',blood:'A-',weight:'82 kg',height:'172 cm',bmi:'27.7',condition:'Sleep Apnea',doctor:'Dr. Kiran',allergies:'Sulfa drugs',meds:'CPAP Therapy · Melatonin 5mg',hr:'76 BPM',bp:'132/82',spo2:'95.8%',temp:'97.9°F',glucose:'96 mg/dL',status:'stable',risk:'Low',bg:'linear-gradient(135deg,#7c83ff,#00d4ff)',preds:[{name:'Sleep Apnea Severity',pct:62,c:'var(--amber)'},{name:'Cardiac Risk',pct:22,c:'var(--amber)'}],notes:'SpO2 slightly below target. CPAP compliance at 87%.'},
+  'NX-4102':{name:'Emma Wilson',age:29,gender:'Female',dob:'Mar 14, 1995',phone:'+91 43210 98765',email:'emma@email.com',blood:'O-',weight:'58 kg',height:'167 cm',bmi:'20.8',condition:'Anemia',doctor:'Dr. Kiran',allergies:'None',meds:'Iron Supplement 325mg · Vitamin C 500mg',hr:'68 BPM',bp:'108/68',spo2:'98.9%',temp:'97.8°F',glucose:'88 mg/dL',status:'stable',risk:'Low',bg:'linear-gradient(135deg,#ff5370,#7c83ff)',preds:[{name:'Iron Deficiency',pct:22,c:'var(--amber)'},{name:'Fatigue Risk',pct:18,c:'var(--green)'}],notes:'Hemoglobin improving with supplementation.'},
+};
+
+function openPatient(id){
+  const p=patientProfiles[id];if(!p)return;
+  activePatientId=id;
+  document.getElementById('pt-modal-av').textContent=p.name.split(' ').map(w=>w[0]).join('');
+  document.getElementById('pt-modal-av').style.background=p.bg;
+  document.getElementById('pt-modal-name').textContent=p.name;
+  document.getElementById('pt-modal-meta').innerHTML=`<span>🆔 #${id}</span><span>👤 Age ${p.age} · ${p.gender}</span><span>🩺 ${p.doctor}</span><span style="padding:2px 8px;border-radius:8px;background:${p.risk==='High'?'var(--rose-d)':p.risk==='Medium'?'var(--amber-d)':'var(--green-d)'};color:${p.risk==='High'?'var(--rose)':p.risk==='Medium'?'var(--amber)':'var(--green)'};">${p.risk} Risk</span>`;
+  document.getElementById('pt-vitals-grid').innerHTML=[
+    {ic:'💓',val:p.hr,lbl:'Heart Rate',c:'var(--rose)'},{ic:'🩸',val:p.bp,lbl:'Blood Pressure',c:'var(--cyan)'},
+    {ic:'🌬️',val:p.spo2,lbl:'SpO₂',c:'var(--violet)'},{ic:'🌡️',val:p.temp,lbl:'Temperature',c:'var(--amber)'},
+    {ic:'🧪',val:p.glucose,lbl:'Glucose',c:'var(--green)'},{ic:'⚖️',val:p.bmi,lbl:'BMI',c:'var(--cyan)'},
+  ].map(v=>`<div class="vital-mini"><div style="font-size:1.1rem;margin-bottom:4px;">${v.ic}</div><div class="vital-mini-val" style="color:${v.c}">${v.val}</div><div class="vital-mini-lbl">${v.lbl}</div></div>`).join('');
+  document.getElementById('pt-info-list').innerHTML=[['Date of Birth',p.dob],['Gender',p.gender],['Phone',p.phone],['Email',p.email],['Blood Type',p.blood]].map(([k,v])=>`<div class="info-row"><span class="info-key">${k}</span><span class="info-val">${v}</span></div>`).join('');
+  document.getElementById('pt-medical-list').innerHTML=[['Condition',p.condition],['Weight',p.weight],['Height',p.height],['Allergies',p.allergies],['Medications',p.meds]].map(([k,v])=>`<div class="info-row"><span class="info-key">${k}</span><span class="info-val" style="max-width:160px;text-align:right;font-size:.7rem;">${v}</span></div>`).join('');
+  document.getElementById('pt-predictions').innerHTML=p.preds.map(pr=>`<div class="pred-mini"><span class="pred-mini-name">${pr.name}</span><div class="pred-mini-bar"><div class="pred-mini-fill" style="width:${pr.pct}%;background:${pr.c};"></div></div><span class="pred-mini-pct" style="color:${pr.c}">${pr.pct}%</span></div>`).join('');
+  document.getElementById('pt-notes').value=p.notes;
+  openModal('modal-patient');
+}
+
+// ═══════ MODALS ═══════
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+function closeModalOutside(e,id){if(e.target===document.getElementById(id))closeModal(id);}
+
+function openAddPatient(){
+  ['nf-fname','nf-lname','nf-email','nf-phone','nf-cond','nf-weight','nf-height','nf-hr','nf-bp'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  openModal('modal-add');
+}
+
+function submitNewPatient(){
+  const fname=document.getElementById('nf-fname').value.trim();
+  const lname=document.getElementById('nf-lname').value.trim();
+  const dob=document.getElementById('nf-dob')?.value;
+  const cond=document.getElementById('nf-cond').value.trim();
+  if(!fname||!lname||!cond){showToast('Missing Fields','Please fill in Name and Condition.','error');return;}
+  const newId='NX-'+Math.floor(Math.random()*9000+1000);
+  const age=dob?new Date().getFullYear()-new Date(dob).getFullYear():30;
+  const weight=document.getElementById('nf-weight').value||'70';
+  const height=document.getElementById('nf-height').value||'170';
+  const bmi=(parseFloat(weight)/((parseFloat(height)/100)**2)).toFixed(1);
+  const hr=document.getElementById('nf-hr').value||'72';
+  patientProfiles[newId]={name:`${fname} ${lname}`,age,gender:'Unknown',dob:dob||'N/A',phone:document.getElementById('nf-phone').value||'N/A',email:document.getElementById('nf-email').value||'N/A',blood:document.getElementById('nf-blood')?.value||'Unknown',weight:weight+' kg',height:height+' cm',bmi,condition:cond,doctor:'Dr. Kiran',allergies:'None recorded',meds:'Pending assessment',hr:hr+' BPM',bp:document.getElementById('nf-bp').value||'120/80',spo2:'98%',temp:'98.6°F',glucose:'95 mg/dL',status:'stable',risk:'Low',bg:'linear-gradient(135deg,#00d4ff,#7c83ff)',preds:[{name:'General Risk',pct:10,c:'var(--green)'}],notes:'New patient. Initial assessment pending.'};
+  allPatients.push({name:`${fname} ${lname}`,id:newId,age,cond,hr:parseInt(hr),bmi:parseFloat(bmi),risk:'Low',status:'Stable'});
+  renderPatients(allPatients);closeModal('modal-add');
+  showToast('✅ Patient Registered!',`${fname} ${lname} added · ID: #${newId}`);
+}
+
+function saveNotes(){if(activePatientId&&patientProfiles[activePatientId])patientProfiles[activePatientId].notes=document.getElementById('pt-notes').value;showToast('Notes Saved','Clinical notes updated.');}
+function confirmDeletePatient(){const p=activePatientId?patientProfiles[activePatientId]:null;if(!p)return;if(confirm(`Remove ${p.name}? This cannot be undone.`)){const idx=allPatients.findIndex(pt=>pt.id===activePatientId);if(idx>-1)allPatients.splice(idx,1);delete patientProfiles[activePatientId];renderPatients(allPatients);closeModal('modal-patient');showToast('Removed',`${p.name} deleted.`,'warn');}}
+
+// ═══════ APPOINTMENTS ═══════
+let allAppointments=[
+  {id:'APT-001',patient:'Alex Morgan',patientId:'NX-2847',doctor:'Dr. Kiran',specialty:'Cardiology',icon:'🩺',date:'2025-03-16',time:'02:00 PM',duration:'30 min',type:'Telehealth',priority:'routine',location:'Zoom',reason:'Quarterly cardiac checkup',status:'Today'},
+  {id:'APT-002',patient:'Alex Morgan',patientId:'NX-2847',doctor:'Dr. Kalai',specialty:'Endocrinology',icon:'🔬',date:'2025-03-17',time:'09:00 AM',duration:'45 min',type:'Lab Work',priority:'routine',location:'Lab Room B',reason:'Blood panel — HbA1c, glucose',status:'Confirmed'},
+  {id:'APT-003',patient:'Maria Santos',patientId:'NX-2156',doctor:'Dr. Maria Reyes',specialty:'Physical Therapy',icon:'🏃',date:'2025-03-20',time:'10:30 AM',duration:'1 hour',type:'In-Person',priority:'routine',location:'Therapy Suite 3',reason:'Weight management',status:'Confirmed'},
+  {id:'APT-004',patient:'Sarah Chen',patientId:'NX-1203',doctor:'Dr. Kiran',specialty:'Cardiology',icon:'🩺',date:'2025-03-16',time:'11:00 AM',duration:'30 min',type:'Emergency',priority:'emergency',location:'Room 204',reason:'Urgent BP review',status:'Today'},
+  {id:'APT-005',patient:'James Liu',patientId:'NX-3341',doctor:'Dr. Kevin Liu',specialty:'Psychiatry',icon:'🧠',date:'2025-03-25',time:'03:00 PM',duration:'1 hour',type:'Telehealth',priority:'routine',location:'Teams',reason:'Sleep apnea follow-up',status:'Confirmed'},
+];
+
+function renderAppts(list){
+  const c=document.getElementById('appt-list-container');if(!c)return;
+  if(!list.length){c.innerHTML='<div style="padding:32px;text-align:center;font-family:var(--mono);font-size:.72rem;color:var(--dim);">No appointments found.</div>';return;}
+  const tb=t=>({Telehealth:'td-cyan','In-Person':'td-green','Lab Work':'td-violet',Emergency:'td-rose','Follow-Up':'td-amber'}[t]||'td-cyan');
+  const sb=s=>({Today:'td-amber',Confirmed:'td-green',Cancelled:'td-rose'}[s]||'td-cyan');
+  const pc=p=>p==='emergency'?'var(--rose)':p==='urgent'?'var(--amber)':'var(--cyan)';
+  c.innerHTML=list.map(a=>{const d=new Date(a.date);return`<div class="appt-card"><div class="appt-date-box" style="border-color:${pc(a.priority)};"><div class="appt-day" style="color:${pc(a.priority)}">${d.getDate()}</div><div class="appt-mon">${d.toLocaleString('en',{month:'short'}).toUpperCase()}</div></div><div class="appt-info"><div class="appt-doctor-name">${a.icon} ${a.doctor}</div><div class="appt-spec">${a.specialty} · ${a.patient}</div><div class="appt-detail-row"><div class="appt-time-chip">🕐 ${a.time}</div><div class="appt-time-chip">⏱ ${a.duration}</div><span class="td-badge ${tb(a.type)}" style="font-family:var(--mono);font-size:.58rem;padding:2px 8px;border-radius:6px;">${a.type}</span>${a.priority==='emergency'?'<span style="font-family:var(--mono);font-size:.58rem;padding:2px 8px;border-radius:6px;background:var(--rose-d);color:var(--rose);">🚨 URGENT</span>':''}</div><div style="font-size:.7rem;color:var(--muted);margin-top:4px;font-style:italic;">${a.reason}</div></div><div class="appt-right"><span class="td-badge ${sb(a.status)}" style="font-family:var(--mono);font-size:.6rem;padding:3px 9px;">${a.status}</span><div class="appt-actions-row"><button class="appt-icon-btn" onclick="showToast('Appointment Details','${a.patient} with ${a.doctor} on ${d.toDateString()} at ${a.time}')">👁</button><button class="appt-icon-btn del" onclick="cancelAppt('${a.id}')">✕</button></div></div></div>`;}).join('');
+  const tot=document.getElementById('appt-total');const tod=document.getElementById('appt-today-cnt');const conf=document.getElementById('appt-confirmed');const tel=document.getElementById('appt-telehealth');
+  if(tot)tot.textContent=allAppointments.length;if(tod)tod.textContent=allAppointments.filter(a=>a.status==='Today').length;if(conf)conf.textContent=allAppointments.filter(a=>a.status==='Confirmed').length;if(tel)tel.textContent=allAppointments.filter(a=>a.type==='Telehealth').length;
+}
+function getFilteredAppts(){let l=[...allAppointments];if(apptFilterState==='today')l=l.filter(a=>a.status==='Today');else if(apptFilterState==='upcoming')l=l.filter(a=>a.status!=='Cancelled');else if(apptFilterState==='telehealth')l=l.filter(a=>a.type==='Telehealth');if(apptSearchVal){const q=apptSearchVal.toLowerCase();l=l.filter(a=>a.doctor.toLowerCase().includes(q)||a.patient.toLowerCase().includes(q));}return l;}
+function filterAppts(f,btn){apptFilterState=f;document.querySelectorAll('.appt-filter-btn').forEach(b=>b.classList.remove('on'));if(btn)btn.classList.add('on');renderAppts(getFilteredAppts());}
+function searchAppts(q){apptSearchVal=q;renderAppts(getFilteredAppts());}
+function cancelAppt(id){const a=allAppointments.find(x=>x.id===id);if(!a)return;a.status='Cancelled';renderAppts(getFilteredAppts());showToast('Appointment Cancelled',`${a.patient}'s appointment cancelled. Patient notified.`,'warn');}
+
+function openBookAppt(){
+  const df=document.getElementById('af-date');if(df&&!df.value)df.value=new Date().toISOString().split('T')[0];
+  const patSel=document.getElementById('af-patient');if(patSel)patSel.innerHTML='<option value="">Select patient</option>'+allPatients.map(p=>`<option value="${p.id}">${p.name} (#${p.id})</option>`).join('');
+  openModal('modal-appt');
+}
+function submitAppt(){
+  const patId=document.getElementById('af-patient').value;const docRaw=document.getElementById('af-doctor').value;const date=document.getElementById('af-date').value;const time=document.getElementById('af-time').value;const type=document.getElementById('af-type').value;const reason=document.getElementById('af-reason').value.trim();
+  if(!patId||!docRaw||!date||!time||!type||!reason){showToast('Missing Fields','Complete all required fields.','error');return;}
+  const parts=docRaw.split('|');const pt=allPatients.find(p=>p.id===patId);const today=new Date().toISOString().split('T')[0];
+  const newA={id:'APT-'+String(allAppointments.length+100).padStart(3,'0'),patient:pt?pt.name:patId,patientId:patId,doctor:parts[0],specialty:parts[1]||'General',icon:parts[2]||'🩺',date,time,duration:'30 min',type,priority:document.getElementById('af-priority').value,location:'TBD',reason,status:date===today?'Today':'Confirmed'};
+  allAppointments.unshift(newA);renderAppts(getFilteredAppts());closeModal('modal-appt');
+  showToast('✅ Appointment Booked!',`${newA.patient} with ${newA.doctor} on ${date} at ${time}`);
+}
+
+// ═══════ MISC ═══════
+function toggleMed(btn){const on=btn.textContent.includes('Taken');btn.style.background=on?'var(--bg3)':'var(--green-d)';btn.style.borderColor=on?'var(--border)':'rgba(0,230,118,.3)';btn.style.color=on?'var(--muted)':'var(--green)';btn.textContent=on?'Mark Taken':'✓ Taken';}
+function toggleSwitch(sw){const dot=sw.querySelector('div');const isOn=sw.style.background.includes('cyan')||sw.style.background.includes('green');sw.style.background=isOn?'var(--dim)':'var(--cyan)';dot.style.left=isOn?'2px':'auto';dot.style.right=isOn?'auto':'2px';}
+
+let toastTimer;
+function showToast(title,body,type='ok'){const t=document.getElementById('toast');document.getElementById('toast-title').textContent=title;document.getElementById('toast-body').textContent=body;t.className='toast'+(type==='error'?' error':type==='warn'?' warn':'');clearTimeout(toastTimer);setTimeout(()=>t.classList.add('show'),10);toastTimer=setTimeout(()=>t.classList.remove('show'),3500);}
+
+// EVENT LISTENERS
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('g-email')?.addEventListener('keydown',e=>{if(e.key==='Enter')gToPassword();});
+  document.getElementById('g-pwd')?.addEventListener('keydown',e=>{if(e.key==='Enter')gSignIn();});
+  document.getElementById('ai-inp')?.addEventListener('keydown',e=>{if(e.key==='Enter')sendAI();});
+  document.getElementById('chat-inp')?.addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+});
+</script>
+</body>
+</html>
